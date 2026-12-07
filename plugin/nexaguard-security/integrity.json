@@ -1,8 +1,8 @@
 {
   "nexaguard-security.php": "386ddf648fb97eea92fb949d77470475cdee3dcf35c46702eeac7bc83f936ff9",
-  "inc/firewall.php": "32377ded2c205432336be603a5a1bb950bceeef7a32fa9c0824a87dec9194d74",
-  "inc/scanner.php": "fd47763f974580654d2ba882c820c672cfdda84f4d140c44d70cd168f22cc747",
-  "inc/cleaner.php": "bd6ce006b640fd8619af9ac6055380978a68241aea05497fc9bb111777d3bd8d",
+  "inc/firewall.php": "601494b8abaf35354947d4f607f6027d73578f336595bfea9666bba1d1455c33",
+  "inc/scanner.php": "d74628a1fded96dc28b3cbac2b37e81518524098fe732a447dbd036ec9f9e10a",
+  "inc/cleaner.php": "dee568c1fbe2599a1e1a98f0aee3efdc8031ef57bfbfb654a467685e973a9c36",
   "inc/view-scanner.php": "233cdc99c9e64d27e81543df776893cd0e5a56c640af52813dedac17a5e522d6",
-  "inc/view-modals.php": "fe30eba1eeaa8f2ec9e7ed372593dcb568d35ccaa09446fb62bf8db36d29ae5e"
+  "inc/view-modals.php": "4ce602b2024e65ce2dc8d70e36f057dff9f2ffe2ba83b16ed7c7fa0f89640dd4"
 }

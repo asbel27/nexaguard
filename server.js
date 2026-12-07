@@ -229,7 +229,7 @@ function createServer(opts = {}) {
     }
   });
   server.requestTimeout = 0; server.headersTimeout = 20000; server.keepAliveTimeout = 5000;
-  return { server, app, store, waf, sentinel };
+  return { server, app, store, waf, sentinel, paypalConfig, nowpaymentsConfig };
 }
 
 /* ---- Latido (keep-alive) ---- */
@@ -277,9 +277,9 @@ if (require.main === module) {
         if (created.password) console.log('  │  Guárdala ahora: no se volverá a mostrar. Cámbiala al entrar.');
         console.log('  └───────────────────────────────────────────────────────────\n');
       }
-      if (s.app.PLANS && paypalConfig.clientId) console.log('  Pago con PayPal: activo (modo ' + (paypalConfig.mode || 'sandbox') + ')');
+      if (s.app.PLANS && s.paypalConfig && s.paypalConfig.clientId) console.log('  Pago con PayPal: activo (modo ' + (s.paypalConfig.mode || 'sandbox') + ')');
       else console.log('  Pago con PayPal: no configurado (los planes se activan a mano). Ver LEEME.md.');
-      if (nowpaymentsConfig.apiKey) console.log('  Pago con NOWPayments / Binance Pay: activo');
+      if (s.nowpaymentsConfig && s.nowpaymentsConfig.apiKey) console.log('  Pago con NOWPayments / Binance Pay: activo');
       if (process.env.RESEND_API_KEY) {
         console.log('  Envío de correos: activo vía Resend HTTPS API (→ ' + (process.env.CONTACT_TO_EMAIL || process.env.ADMIN_EMAIL || 'asbeldev8@gmail.com') + ')');
       } else if (process.env.SMTP_PASS || process.env.EMAIL_PASS) {

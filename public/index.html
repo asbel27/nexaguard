@@ -2689,7 +2689,7 @@ a[data-go],a[data-act]{cursor:pointer}
 
         <div style="margin:8px 0 4px;background:rgba(0,240,255,.05);border:1px solid rgba(0,240,255,.2);border-radius:8px;padding:8px">
           <span style="display:block;font-size:.72rem;color:#00f0ff;font-weight:700;text-transform:uppercase;margin-bottom:6px">Selecciona sitios a proteger:</span>
-          <div style="display:flex;gap:4px;justify-content:center" id="agencyPillsHome" style="flex-wrap:wrap">
+          <div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap" id="agencyPillsHome">
             <button type="button" class="btn btn-y sm btn-agency-opt" style="padding:3px 8px;font-size:.78rem;font-weight:700" data-sites="5">5 Webs</button>
             <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:3px 8px;font-size:.78rem" data-sites="10">10 Webs</button>
             <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:3px 8px;font-size:.78rem" data-sites="25">25 Webs</button>
@@ -4044,10 +4044,11 @@ function checkoutScreen(planId, preselectedSites) {
 function authScreen(planId, mode, preselectedSites) {
   var plan = PLAN_BY_ID[planId] || null, wrap = acEl('div', null), err = acEl('p', { class: 'err', role: 'alert' });
   var chosenSites = Number(preselectedSites) || (plan && plan.sites) || 1;
+  var isAgency = planId === 'agency' || planId === 'agency_annual';
   function draw() {
     wrap.innerHTML = '';
     wrap.appendChild(acEl('h3', { class: 'ad-t' }, mode === 'reg' ? 'Crea tu cuenta' : 'Ingresa a tu cuenta'));
-    wrap.appendChild(acEl('p', { class: 'ad-sub' }, plan ? 'Para el plan ' + plan.name + (planId === 'agency' ? ' (' + chosenSites + ' Sitios)' : '') + '. Con tu cuenta sigues el avance de tu servicio desde tu panel.' : 'Entra para elegir tu plan y ver tu panel.'));
+    wrap.appendChild(acEl('p', { class: 'ad-sub' }, plan ? 'Para el plan ' + plan.name + (isAgency ? ' (' + chosenSites + ' Sitios)' : '') + '. Con tu cuenta sigues el avance de tu servicio desde tu panel.' : 'Entra para elegir tu plan y ver tu panel.'));
     if (plan) wrap.appendChild(planSummary(plan));
     wrap.appendChild(acEl('div', { class: 'ad-tabs', role: 'tablist' },
       acEl('button', { type: 'button', role: 'tab', 'aria-selected': mode === 'reg', on: { click: function () { mode = 'reg'; draw(); } } }, 'Crear cuenta'),
@@ -4066,7 +4067,7 @@ function authScreen(planId, mode, preselectedSites) {
           var curPlan = PLAN_BY_ID[planId];
           if (curPlan && curPlan.price <= 0 && d.order) {
             paidSuccessScreen(planId, null, d.order);
-          } else if (ACCOUNTS.paypal) {
+          } else if (ACCOUNTS.paypal || ACCOUNTS.nowpayments) {
             authBody.innerHTML = ''; authBody.appendChild(checkoutScreen(planId, chosenSites));
           } else afterAuth(planId, true);
         } catch (x) { err.textContent = x.message; }
