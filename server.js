@@ -16,6 +16,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 const scanner = require('./scanner.js');
 const { CFG, runScan, parseTarget } = scanner;
 const { createStore } = require('./store.js');
@@ -164,14 +165,29 @@ function createServer(opts = {}) {
         }
         return sendJson(res, 404, { error: 'No encontrado' });
       }
-      const h = Object.assign({ 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' }, SEC);
+      const extName = path.extname(file).toLowerCase();
+      const h = Object.assign({ 'Content-Type': MIME[extName] || 'application/octet-stream' }, SEC);
       if (isDownloadsDir) {
         h['Content-Disposition'] = `attachment; filename="${path.basename(file)}"`;
         h['Cache-Control'] = 'public, max-age=3600';
+      } else if (['.js', '.css', '.svg', '.png', '.jpg', '.ico'].includes(extName)) {
+        h['Cache-Control'] = 'public, max-age=86400';
       }
-      if (path.extname(file) === '.html') h['Cache-Control'] = 'no-cache, must-revalidate';
+      if (extName === '.html') h['Cache-Control'] = 'no-cache, must-revalidate';
       if (path.basename(file) === 'panel.html') { h['Content-Security-Policy'] = PANEL_CSP; h['Cache-Control'] = 'no-store'; }
-      res.writeHead(200, h); res.end(data);
+      const compressible = ['.html', '.js', '.css', '.svg', '.xml', '.txt'].includes(extName);
+      const acceptEnc = String(req.headers['accept-encoding'] || '');
+      if (compressible && data.length > 1024 && /\bgzip\b/i.test(acceptEnc) && req.method !== 'HEAD') {
+        zlib.gzip(data, (zErr, gz) => {
+          if (zErr) { res.writeHead(200, h); return res.end(data); }
+          h['Content-Encoding'] = 'gzip';
+          h['Vary'] = 'Accept-Encoding';
+          res.writeHead(200, h);
+          res.end(gz);
+        });
+        return;
+      }
+      res.writeHead(200, h); res.end(req.method === 'HEAD' ? undefined : data);
     });
   }
 
