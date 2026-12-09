@@ -148,11 +148,12 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--fb);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
+a[href],button,summary,select,label[for],[role="button"],[role="tab"]{cursor:pointer}
+button:disabled,input:disabled,select:disabled{cursor:not-allowed}
 [hidden]{display:none!important}
 h1,h2,h3,h4{font-family:var(--fd);font-weight:600;line-height:1.14;letter-spacing:-.012em;text-wrap:balance}
 :focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:4px}
-.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Canvas 3D y ruido ---------- */
@@ -214,16 +215,8 @@ a[data-go],a[data-act]{cursor:pointer}
 .hero{position:sticky;top:0;height:var(--H);overflow:hidden;display:flex;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 84px) max(20px,5vw) 70px}
 .hero-inner{position:relative;width:100%;max-width:1320px;margin:0 auto;will-change:transform,opacity}
 .hero-copy{max-width:min(700px,100%)}
-.pill{display:inline-flex;align-items:center;gap:.65em;padding:.45em .95em;border:1px solid rgba(255,69,96,.5);background:rgba(255,69,96,.1);color:#ffc0c9;border-radius:999px;font-size:.86rem;font-weight:600}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:ping 1.8s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,69,96,.7)}70%,100%{box-shadow:0 0 0 9px rgba(255,69,96,0)}}
-.hero h1{font-size:clamp(1.95rem,4.1vw,3.6rem);font-weight:600;margin:22px 0 4px}
-.glitch{position:relative;display:inline-block;color:var(--red)}
-.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 100% 0)}
-.glitch::before{color:#3ff0ff;animation:gl1 3.4s infinite steps(1)}
-.glitch::after{color:#ff3dd0;animation:gl2 4.1s infinite steps(1)}
-@keyframes gl1{0%,86%,100%{clip-path:inset(0 0 100% 0);transform:none}88%{clip-path:inset(8% 0 58% 0);transform:translate(-4px,0)}92%{clip-path:inset(46% 0 22% 0);transform:translate(3px,0)}96%{clip-path:inset(0 0 100% 0)}}
-@keyframes gl2{0%,78%,100%{clip-path:inset(0 0 100% 0);transform:none}80%{clip-path:inset(60% 0 8% 0);transform:translate(4px,0)}84%{clip-path:inset(20% 0 52% 0);transform:translate(-3px,0)}88%{clip-path:inset(0 0 100% 0)}}
+.hero h1{font-size:clamp(1.95rem,4.1vw,3.6rem);font-weight:600;margin:0 0 10px}
+.glitch{display:inline-block;color:var(--red)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 26px}
 .ticks{list-style:none;display:grid;gap:8px;font-size:.95rem;color:#cdd6f5}
 .ticks li{display:flex;gap:10px;align-items:center}
@@ -249,7 +242,7 @@ a[data-go],a[data-act]{cursor:pointer}
 .sym::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--hazard);opacity:.85}
 .sym::after{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,207,51,.11),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
 .sym:hover::after{opacity:1}
-.sym .ico{width:46px;height:46px;border:1px solid var(--line2);border-radius:10px;display:grid;place-items:center;font-size:1.4rem;color:var(--yellow)}
+.sym .ico{width:46px;height:46px;border:1px solid rgba(255,207,51,.32);border-radius:8px;background:#0c1438;display:grid;place-items:center;font-size:1.35rem;color:var(--yellow)}
 .sym h3{font-size:1.02rem}
 .sym p{color:var(--muted);font-size:.95rem}
 .sym .hint{margin-top:auto;padding-top:6px;font-size:.88rem;color:var(--yellow);font-weight:600}
@@ -277,11 +270,11 @@ a[data-go],a[data-act]{cursor:pointer}
 .hs-head{padding:0 max(20px,5vw);max-width:calc(760px + 10vw)}
 .hs-head h2{font-size:clamp(1.5rem,3vw,2.4rem)}
 .hs-track{position:relative;display:flex;gap:24px;padding:0 max(20px,5vw);width:max-content;transform-style:preserve-3d;will-change:transform}
-.pnl{position:relative;flex:none;width:min(390px,80vw);height:min(50vh,430px);padding:28px 26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:12px;overflow:hidden;will-change:transform,opacity;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pnl{position:relative;flex:none;width:min(390px,80vw);height:min(50vh,430px);padding:28px 26px;background:#0b1235;border:1px solid var(--line2);border-radius:12px;display:flex;flex-direction:column;gap:12px;overflow:hidden;will-change:transform,opacity}
 .pnl::before,.pnl::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--yellow);opacity:.85}
 .pnl::before{top:10px;left:10px;border-right:0;border-bottom:0}
 .pnl::after{bottom:10px;right:10px;border-left:0;border-top:0}
-.pnl .ico{font-size:2.1rem;color:var(--yellow);margin-top:6px}
+.pnl .ico{width:48px;height:48px;border:1px solid rgba(255,207,51,.32);border-radius:8px;background:#0c1438;display:grid;place-items:center;font-size:1.45rem;color:var(--yellow);margin-top:6px}
 .pnl h3{font-size:1.12rem}
 .pnl p{color:var(--muted);font-size:.95rem}
 .pnl ul{margin-top:auto;list-style:none;display:grid;gap:7px;font-size:.92rem}
@@ -308,12 +301,12 @@ a[data-go],a[data-act]{cursor:pointer}
 .st-d p{color:var(--muted);padding-top:6px;font-size:.98rem;max-width:52ch}
 .st-time{display:inline-block;margin-top:8px;font-size:.84rem;color:var(--yellow);font-weight:600}
 .st-right{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding-top:6vh}
-.hud{border:1px solid var(--line2);border-radius:12px;background:rgba(5,9,26,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--fm);font-size:.78rem;overflow:hidden;box-shadow:0 30px 60px -26px rgba(0,0,0,.7)}
-.hud-h{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--muted)}
-.hud-h i{width:9px;height:9px;border-radius:50%;background:#34417a}
-.hud-h span{margin-left:8px}
-.hud-b{position:relative;height:196px}
-.hp{position:absolute;inset:0;padding:14px 16px;display:flex;flex-direction:column;gap:7px;opacity:0;pointer-events:none;transition:opacity .35s}
+.hud{border:1px solid var(--line2);border-top:3px solid var(--yellow);border-radius:12px;background:#0b1235;font-size:.9rem;overflow:hidden;box-shadow:0 24px 48px -24px rgba(0,0,0,.65)}
+.hud-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);color:#dbe4ff;font-weight:700;font-size:.86rem;letter-spacing:.02em}
+.hud-h span{margin-left:0}
+.hud-tag{font-size:.74rem;font-weight:700;color:var(--yellow);background:rgba(255,207,51,.1);border:1px solid rgba(255,207,51,.3);padding:3px 8px;border-radius:6px}
+.hud-b{position:relative;min-height:220px}
+.hp{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transition:opacity .35s}
 .hp.on{opacity:1}
 .hp .ln{opacity:0;transform:translateX(-10px);transition:opacity .35s,transform .35s}
 .hp.on .ln{opacity:1;transform:none;transition-delay:calc(var(--i)*.13s + .15s)}
@@ -401,22 +394,44 @@ a[data-go],a[data-act]{cursor:pointer}
 .stat span{color:var(--muted);font-size:.92rem}
 
 /* ---------- Precios ---------- */
+/* Tabs de intención (Urgencia vs Protección) */
+.plan-intent-tabs { display: flex; justify-content: center; margin: 0 auto 22px; }
+.plan-intent-box { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; background: #0b1235; border: 1px solid var(--line2); border-radius: 10px; padding: 5px; }
+.plan-intent-btn { background: transparent; border: 1px solid transparent; color: var(--muted); font-family: var(--fb); font-size: 0.94rem; font-weight: 700; min-height: 44px; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: all .2s ease; display: inline-flex; align-items: center; gap: 8px; }
+.plan-intent-btn:hover { color: #fff; }
+.plan-intent-btn[aria-selected="true"] { background: rgba(255,207,51,.14); color: var(--yellow); border-color: rgba(255,207,51,.45); }
+.plan-panel[hidden] { display: none !important; }
+
 /* Switcher Facturación Mensual / Anual */
-.billing-switcher-container { display: flex; justify-content: center; align-items: center; margin: 0 auto 34px; position: relative; z-index: 5; }
-.billing-switcher-box { display: inline-flex; align-items: center; background: rgba(11, 16, 48, 0.95); border: 1.5px solid var(--line2); border-radius: 999px; padding: 6px; box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 0 24px rgba(255, 207, 51, 0.08); gap: 6px; }
-.billing-toggle-btn { background: transparent; border: 1px solid transparent; color: var(--muted); font-family: var(--fb); font-size: 0.92rem; font-weight: 700; padding: 10px 24px; border-radius: 999px; cursor: pointer; transition: all .25s cubic-bezier(.16, 1, .3, 1); display: inline-flex; align-items: center; gap: 8px; }
+.billing-switcher-container { display: flex; justify-content: center; align-items: center; margin: 0 auto 26px; position: relative; z-index: 5; }
+.billing-switcher-box { display: inline-flex; align-items: center; background: #0b1235; border: 1px solid var(--line2); border-radius: 10px; padding: 5px; gap: 6px; }
+.billing-toggle-btn { background: transparent; border: 1px solid transparent; color: var(--muted); font-family: var(--fb); font-size: 0.9rem; font-weight: 700; min-height: 44px; padding: 9px 20px; border-radius: 7px; cursor: pointer; transition: all .2s ease; display: inline-flex; align-items: center; gap: 8px; }
 .billing-toggle-btn:hover { color: #fff; }
-.billing-toggle-btn.active { background: linear-gradient(135deg, var(--yellow) 0%, #e5b320 100%); color: var(--yellow-ink); box-shadow: 0 4px 18px rgba(255, 207, 51, 0.35); border-color: rgba(255, 207, 51, 0.6); }
-.billing-save-badge { display: inline-block; background: #00f0ff; color: #061026; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; letter-spacing: .3px; box-shadow: 0 2px 8px rgba(0, 240, 255, 0.4); animation: pulseBadge 2.4s infinite ease-in-out; }
-@keyframes pulseBadge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-.plan .price-subtext { display: block; font-size: 0.76rem; color: #00f0ff; font-weight: 700; margin-top: 4px; }
+.billing-toggle-btn.active { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); }
+.billing-save-badge { display: inline-block; background: rgba(11,18,53,.14); color: #1a1400; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; letter-spacing: .2px; }
+.billing-toggle-btn:not(.active) .billing-save-badge { background: rgba(255,207,51,.14); color: var(--yellow); }
+.plan .price-subtext { display: block; font-size: 0.76rem; color: var(--yellow); font-weight: 700; margin-top: 4px; }
 .plan.feat .price-subtext { color: #0b1030; }
-.plans.annual-mode { grid-template-columns: repeat(5, 1fr) !important; }
-@media (max-width: 1440px) { .plans.annual-mode { grid-template-columns: repeat(3, 1fr) !important; } }
-@media (max-width: 900px) { .plans.annual-mode { grid-template-columns: 1fr !important; } }
-#planes .wrap{max-width:1620px;width:96%}
-.plans{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--line);gap:1px;align-items:stretch}
-.plan{padding:26px 16px 22px;display:flex;flex-direction:column;gap:12px;background:var(--panel);height:100%}
+#planes .wrap{max-width:1180px;width:94%}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--line);gap:1px;align-items:stretch}
+.plan{padding:28px 22px 24px;display:flex;flex-direction:column;gap:12px;background:#0b1235;height:100%}
+.agency-banner{margin-top:20px;border:1px solid var(--line2);border-top:3px solid var(--yellow);border-radius:12px;background:#0b1235;padding:24px 26px;display:grid;grid-template-columns:1.25fr 1.2fr auto;gap:24px;align-items:center}
+.agency-banner-head{display:flex;flex-direction:column;gap:8px}
+.agency-banner-head .tag-sub{align-self:flex-start;background:rgba(255,207,51,.12);border:1px solid rgba(255,207,51,.35);color:var(--yellow);font-size:.76rem;font-weight:700;padding:.28em .7em;border-radius:6px}
+.agency-banner-head h3{font-size:1.15rem;margin:0}
+.agency-banner-head .d{color:var(--muted);font-size:.9rem;margin:0}
+.agency-banner ul{list-style:none;display:grid;gap:7px;font-size:.86rem;margin:0;padding:0}
+.agency-banner li{display:flex;gap:7px;align-items:flex-start;line-height:1.35}
+.agency-banner li .ic{color:var(--green);margin-top:.2em;width:14px;height:14px;flex-shrink:0}
+.agency-banner-cta{display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:210px}
+.agency-banner-cta .price{font-family:var(--fd);font-size:1.95rem;font-weight:700;line-height:1;text-align:right}
+.agency-banner-cta .price small{font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--muted);margin-left:4px}
+.agency-banner-cta .price-subtext{font-size:.76rem;color:var(--yellow);font-weight:700;text-align:right}
+@media (max-width: 960px){
+  .agency-banner{grid-template-columns:1fr;gap:16px}
+  .agency-banner-cta{align-items:stretch;min-width:0}
+  .agency-banner-cta .price,.agency-banner-cta .price-subtext{text-align:left}
+}
 .plan h3{font-size:1.02rem;line-height:1.25}
 .plan .d{color:var(--muted);font-size:.88rem;min-height:2.9em;line-height:1.35}
 .plan .price{font-family:var(--fd);font-size:1.95rem;font-weight:700;line-height:1}
@@ -430,8 +445,8 @@ a[data-go],a[data-act]{cursor:pointer}
 .plan.feat li .ic{color:#0b6b46}
 .plan.feat .btn{background:#0b1030;color:var(--yellow)}
 .plan.feat .btn:hover{background:#000}
-.plan .tag{align-self:flex-start;background:#0b1030;color:var(--yellow);font-size:.78rem;font-weight:700;padding:.3em .8em;border-radius:999px}
-.plan .tag-sub{align-self:flex-start;background:rgba(107,140,255,.15);border:1px solid rgba(107,140,255,.3);color:#9fb3ff;font-size:.76rem;font-weight:700;padding:.28em .75em;border-radius:999px}
+.plan .tag{align-self:flex-start;background:#0b1030;color:var(--yellow);font-size:.78rem;font-weight:700;padding:.3em .75em;border-radius:6px}
+.plan .tag-sub{align-self:flex-start;background:rgba(107,140,255,.12);border:1px solid rgba(107,140,255,.28);color:#c2d0ff;font-size:.76rem;font-weight:700;padding:.26em .7em;border-radius:6px}
 .note{color:var(--muted);font-size:.88rem;margin-top:14px}
 
 /* Popup Promocional NexaGuard Security PRO */
@@ -465,9 +480,8 @@ a[data-go],a[data-act]{cursor:pointer}
 .ct-pts{list-style:none;display:grid;gap:8px;margin-top:8px;color:#cdd6f5;font-size:.95rem}
 .ct-pts li{display:flex;gap:10px;align-items:center}
 .ct-pts .ic{color:var(--green)}
-.console{position:relative;border-radius:17px;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 72%,var(--yellow) 88%,transparent 100%),var(--line);animation:spin 7s linear infinite}
-@keyframes spin{to{--ang:360deg}}
-.con-in{background:#0a1133;border-radius:15.5px;overflow:hidden}
+.console{position:relative;border-radius:12px;border:1px solid var(--line2);border-top:3px solid var(--yellow);background:#0a1133;overflow:hidden}
+.con-in{background:#0a1133}
 .con-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
 .con-head b{color:var(--text);font-weight:700}
 .segs{display:flex;gap:6px}
@@ -542,7 +556,7 @@ a[data-go],a[data-act]{cursor:pointer}
 
 /* ---------- Escáner en vivo ---------- */
 .scanner{padding-bottom:clamp(30px,5vw,60px)}
-.scan-box{position:relative;border:1px solid var(--line2);border-radius:16px;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:clamp(22px,3vw,34px);overflow:hidden;box-shadow:0 40px 80px -36px rgba(0,0,0,.7)}
+.scan-box{position:relative;border:1px solid var(--line2);border-radius:12px;background:#0b1235;padding:clamp(22px,3vw,34px);overflow:hidden;box-shadow:0 24px 48px -28px rgba(0,0,0,.65)}
 .scan-box::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--hazard);opacity:.85}
 .sc-row{display:flex;gap:12px;margin-top:6px}
 .sc-row .in{flex:1;font-size:1.05rem;padding:.95em 1.1em}
@@ -582,10 +596,10 @@ a[data-go],a[data-act]{cursor:pointer}
 .sc-verdict[data-v=clean]{border-color:var(--green);background:rgba(61,232,164,.08)}
 .sc-verdict[data-v=limited]{border-color:var(--blue);background:rgba(107,140,255,.08)}
 .sc-counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.sc-counts span{font-size:.82rem;font-weight:700;padding:.25em .8em;border-radius:999px;border:1px solid var(--line2)}
-.sc-plugin-callout{margin-top:18px;padding:20px 22px;border-radius:12px;background:linear-gradient(135deg,rgba(255,207,51,.1),rgba(107,140,255,.06));border:1.5px solid rgba(255,207,51,.45);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:0 12px 30px -10px rgba(0,0,0,.6)}
+.sc-counts span{font-size:.82rem;font-weight:700;padding:.25em .75em;border-radius:6px;border:1px solid var(--line2)}
+.sc-plugin-callout{margin-top:18px;padding:20px 22px;border-radius:12px;background:#0d1538;border:1px solid rgba(255,207,51,.4);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .sc-plugin-callout-txt{flex:1;min-width:260px}
-.sc-plugin-badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--yellow);text-transform:uppercase;background:rgba(255,207,51,.15);border:1px solid rgba(255,207,51,.3);padding:.25em .65em;border-radius:999px;margin-bottom:8px}
+.sc-plugin-badge{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--yellow);text-transform:uppercase;background:rgba(255,207,51,.12);border:1px solid rgba(255,207,51,.3);padding:.25em .65em;border-radius:6px;margin-bottom:8px}
 .sc-plugin-callout-txt h4{font-size:1.05rem;font-weight:700;color:#fff;margin:0 0 6px}
 .sc-plugin-callout-txt p{font-size:.88rem;color:#b6c4eb;line-height:1.5;margin:0}
 .sc-plugin-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -698,12 +712,10 @@ a[data-go],a[data-act]{cursor:pointer}
   z-index:75;
   max-width:370px;
   width:calc(100% - 44px);
-  background:rgba(10,16,42,.92);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  border:1.2px solid rgba(255,207,51,.35);
-  box-shadow:0 14px 36px -8px rgba(0,0,0,.75), 0 0 20px -2px rgba(255,207,51,.18);
-  border-radius:14px;
+  background:#0a1133;
+  border:1px solid rgba(255,207,51,.35);
+  box-shadow:0 14px 36px -8px rgba(0,0,0,.75);
+  border-radius:12px;
   padding:11px 14px;
   display:flex;
   align-items:center;
@@ -863,7 +875,9 @@ a[data-go],a[data-act]{cursor:pointer}
   body{font-size:16px}
   .sym-grid{grid-template-columns:1fr}
   .chips,.row2{grid-template-columns:1fr}
-  .hero{align-items:flex-end;padding-bottom:54px}
+  .hero{align-items:flex-end;padding-top:calc(env(safe-area-inset-top,0px) + 112px);padding-bottom:32px}
+  .hero h1{margin-top:16px}
+  .cta-row{margin:22px 0 10px}
   .hero .ticks{display:none}
   .cue{display:none}
   .res-top{grid-template-columns:1fr}
@@ -885,8 +899,6 @@ a[data-go],a[data-act]{cursor:pointer}
   .nav-r{order:2;margin-left:auto;gap:6px;flex-shrink:0;justify-content:flex-end}
   .nav-r .nav-btn-txt{display:none}
   .nav-burger{display:inline-flex}
-  .nav-r #navOpenMail{padding:.48em .62em;min-width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center}
-  .nav-r #navOpenMail svg{margin-right:0!important;width:16px!important;height:16px!important}
   .nav-r .btn.sm{padding:.46em .72em;font-size:.82rem;height:34px}
   .nav-r .btn-y{flex-shrink:0;font-weight:700;box-shadow:0 4px 14px -3px rgba(255,207,51,.65)}
   .health{order:3;width:100%;margin:2px auto 0;padding:3px 10px;font-size:.67rem;gap:8px;justify-content:center;background:rgba(5,9,26,.72);border:1px solid var(--line);border-radius:999px}
@@ -895,12 +907,29 @@ a[data-go],a[data-act]{cursor:pointer}
   .health em{min-width:7.5ch}
 }
 @media (max-width:620px){
-  .cmp{aspect-ratio:3/4;max-height:none}
-  .lbl{font-size:.7rem;padding:3px 9px;bottom:10px}
-  .hdl b{width:40px;height:40px;font-size:1.1rem}
   .sc-row{flex-direction:column}
   .sc-tiles{grid-template-columns:repeat(2,1fr)}
+  .btn,.plan .btn,.plan-intent-btn,.billing-toggle-btn,.btn-agency-opt{min-height:44px}
 }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* Brief técnico corporativo en #proceso y layout asimétrico en #plugin */
+.brief-list{list-style:none;display:grid;gap:8px;margin:0;padding:0}
+.brief-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:.86rem}
+.brief-row b{color:#eaf0ff;font-weight:600}
+.brief-row span{color:var(--muted);font-size:.8rem;text-align:right}
+.brief-row.ok b{color:var(--green)}
+.plugin-split{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-bottom:26px;align-items:stretch}
+.plugin-card{padding:28px 26px;border:1px solid var(--line2);border-radius:12px;background:#0b1235;display:flex;flex-direction:column;gap:14px}
+.plugin-card-main{border-top:3px solid var(--yellow);justify-content:space-between}
+.plugin-stack{display:grid;gap:20px}
+.plugin-ico{width:44px;height:44px;border-radius:8px;background:#10193d;border:1px solid rgba(255,207,51,.32);display:grid;place-items:center;color:var(--yellow);font-size:1.3rem}
+.plugin-kicker{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:3px 10px;border-radius:6px;font-size:.74rem;font-weight:700;letter-spacing:.03em;background:rgba(255,207,51,.1);color:var(--yellow);border:1px solid rgba(255,207,51,.28)}
+.plugin-list{list-style:none;display:grid;gap:9px;margin:4px 0 0;padding:0;font-size:.9rem;color:#cdd6f5}
+.plugin-list li{display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.plugin-list .ic{color:var(--green);margin-top:.25em}
+@media (max-width:900px){.plugin-split{grid-template-columns:1fr}}
 @media (max-width:480px){
   .nav-r #navPanel{display:none}
 }
@@ -908,8 +937,6 @@ a[data-go],a[data-act]{cursor:pointer}
   .nav{padding-left:10px;padding-right:10px;gap:6px 6px}
   .logo svg{height:24px}
   .nav-r{gap:5px}
-  .nav-r #navOpenMail{padding:.42em .52em;min-width:30px;height:31px}
-  .nav-r #navOpenMail svg{width:14px!important;height:14px!important}
   .nav-r .btn.sm{padding:.42em .58em;font-size:.76rem;height:31px}
   .nav-burger{width:31px;height:31px}
   .ic-burger{width:16px;height:16px}
@@ -922,117 +949,6 @@ a[data-go],a[data-act]{cursor:pointer}
   .nav-r{gap:4px}
   .nav-r .btn.sm{padding:.36em .46em;font-size:.71rem;height:29px}
   .nav-burger{width:29px;height:29px}
-}
-/* ============ COMPARATIVA ESTÁNDAR VS PRO RESPONSIVE ============ */
-.ng-cmp-desktop { display: block; }
-.ng-cmp-mobile { display: none; }
-
-@media (max-width: 768px) {
-  .ng-cmp-desktop { display: none !important; }
-  .ng-cmp-mobile { display: flex !important; flex-direction: column; gap: 10px; }
-  
-  .ng-m-top-bar {
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 14px 12px;
-    background: linear-gradient(135deg, rgba(20,31,79,0.9), rgba(11,18,53,0.95));
-    border: 1px solid rgba(255,207,51,0.3);
-    border-radius: 14px;
-    margin-bottom: 6px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-  }
-  .ng-m-top-col {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-align: center;
-  }
-  .ng-m-top-divider {
-    width: 1px;
-    background: linear-gradient(180deg, transparent, rgba(255,207,51,0.35), transparent);
-  }
-  .ng-m-card {
-    background: rgba(14, 22, 62, 0.72);
-    border: 1px solid rgba(150, 175, 255, 0.16);
-    border-radius: 12px;
-    padding: 13px 14px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
-    transition: border-color .2s;
-  }
-  .ng-m-card:hover {
-    border-color: rgba(255,207,51,0.3);
-  }
-  .ng-m-head {
-    margin-bottom: 9px;
-  }
-  .ng-m-head strong {
-    display: block;
-    color: #ffffff;
-    font-size: 0.94rem;
-    line-height: 1.35;
-    margin-bottom: 3px;
-    font-weight: 700;
-  }
-  .ng-m-head small {
-    display: block;
-    color: #94a6d1;
-    font-size: 0.78rem;
-    line-height: 1.4;
-  }
-  .ng-m-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    background: rgba(7, 12, 34, 0.65);
-    padding: 7px;
-    border-radius: 9px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-  }
-  .ng-m-col {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 6px 8px;
-    border-radius: 7px;
-  }
-  .ng-m-col.std {
-    background: rgba(255, 255, 255, 0.02);
-  }
-  .ng-m-col.pro {
-    background: rgba(255, 207, 51, 0.06);
-    border: 1px solid rgba(255, 207, 51, 0.22);
-  }
-  .ng-m-col-lbl {
-    font-size: 0.68rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-  .ng-m-col.std .ng-m-col-lbl { color: #8ba5e3; }
-  .ng-m-col.pro .ng-m-col-lbl { color: #ffcf33; }
-  .ng-m-badge {
-    font-size: 0.76rem;
-    font-weight: 700;
-    line-height: 1.35;
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-  }
-  .ng-m-badge.ok { color: #3de8a4; }
-  .ng-m-badge.no { color: #ff6b81; }
-  .ng-m-badge.pro-ok { color: #3de8a4; font-weight: 800; }
-  .ng-m-footer {
-    text-align: center;
-    padding: 16px 14px;
-    background: linear-gradient(135deg, rgba(20,31,79,0.9), rgba(11,18,53,0.95));
-    border: 1px solid rgba(255,207,51,0.25);
-    border-radius: 14px;
-    margin-top: 6px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-  }
 }
 
 /* ==================== RADAR DE AMENAZAS EN VIVO ==================== */
@@ -1071,9 +987,7 @@ a[data-go],a[data-act]{cursor:pointer}
   font-family: var(--fm);
   font-size: 0.74rem;
   letter-spacing: 0.06em;
-  background: rgba(6, 12, 34, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: #0a1133;
   border: 1px solid rgba(107, 140, 255, 0.3);
   padding: 6px 12px;
   border-radius: 8px;
@@ -1498,21 +1412,22 @@ a[data-go],a[data-act]{cursor:pointer}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf33"/><stop offset="1" stop-color="#6b8cff"/></linearGradient>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.8c0 5-3.4 8.7-8 9.7-4.6-1-8-4.7-8-9.7V6l8-3.5z" fill="currentColor" fill-opacity=".16"/><path d="M12 2.5 20 6v5.8c0 5-3.4 8.7-8 9.7-4.6-1-8-4.7-8-9.7V6l8-3.5z"/><path d="M12 7v10M8.5 11.5h7"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-    <symbol id="i-redirect" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-    <symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></symbol>
-    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-user-x" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/></symbol>
-    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
-    <symbol id="i-bug" viewBox="0 0 24 24"><path d="m8 2 1.9 1.9M14.1 3.9 16 2M9 7.1V6a3 3 0 0 1 6 0v1.1"/><path d="M12 20a6 6 0 0 1-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3a6 6 0 0 1-6 6zM12 20v-9M6.5 13H2M17.5 13H22M3 21c0-2.1 1.7-3.9 3.8-4M20.9 21c0-2.1-1.7-3.9-3.8-4M6 9C4.2 8.8 3 7.6 3 6M18 9c1.8-.2 3-1.4 3-3"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
-    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-redirect" viewBox="0 0 24 24"><rect x="3" y="4" width="10" height="16" rx="1.5" fill="currentColor" fill-opacity=".14"/><path d="m15 14 5-5-5-5"/><path d="M8 20v-7a4 4 0 0 1 4-4h8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" fill="currentColor" fill-opacity=".16"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7" fill="currentColor" fill-opacity=".15"/><circle cx="10.5" cy="10.5" r="7"/><path d="m21 21-4.8-4.8"/></symbol>
+    <symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.8c0 5-3.4 8.7-8 9.7-4.6-1-8-4.7-8-9.7V6l8-3.5z" fill="currentColor" fill-opacity=".16"/><path d="M12 2.5 20 6v5.8c0 5-3.4 8.7-8 9.7-4.6-1-8-4.7-8-9.7V6l8-3.5z"/><path d="M12 8v4.5M12 16.5h.01"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.8c0 5-3.4 8.7-8 9.7-4.6-1-8-4.7-8-9.7V6l8-3.5z" fill="currentColor" fill-opacity=".16"/><path d="M12 2.5 20 6v5.8c0 5-3.4 8.7-8 9.7-4.6-1-8-4.7-8-9.7V6l8-3.5z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.4"/></symbol>
+    <symbol id="i-user-x" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" fill="currentColor" fill-opacity=".16"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="currentColor" fill-opacity=".12"/><path d="M3 12h4l2.5-5 4 10 2.5-5h5"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5" fill="currentColor" fill-opacity=".16"/><path d="m8 2 2 2.5M16 2l-2 2.5M9 7V5.8a3 3 0 0 1 6 0V7"/><path d="M12 20a5.5 5.5 0 0 1-5.5-5.5v-3A3.5 3.5 0 0 1 10 8h4a3.5 3.5 0 0 1 3.5 3.5v3A5.5 5.5 0 0 1 12 20zM12 20v-8M6.5 13H2.5M17.5 13h4M3.5 20.5c0-2 1.4-3.5 3.3-3.8M20.5 20.5c0-2-1.4-3.5-3.3-3.8"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity=".1"/><path d="M3.5 12a8.5 8.5 0 0 1 14.5-6l2.5 2"/><path d="M20.5 3.5V8H16"/><path d="M20.5 12a8.5 8.5 0 0 1-14.5 6l-2.5-2"/><path d="M3.5 20.5V16H8"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="currentColor" fill-opacity=".14"/><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3.5" y="11" width="17" height="10.5" rx="1.5" fill="currentColor" fill-opacity=".16"/><rect x="3.5" y="11" width="17" height="10.5" rx="1.5"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" fill="currentColor" fill-opacity=".14"/><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></symbol>
     <symbol id="i-arrows" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
@@ -1535,9 +1450,7 @@ a[data-go],a[data-act]{cursor:pointer}
     <a href="#plugin">Plugin WordPress</a>
     <a href="#planes">Precios</a>
   </nav>
-  <div class="health" aria-hidden="true"><span>Salud del sitio</span><div class="hbar"><i id="hFill"></i></div><b id="hPct">8%</b><em id="hState">Infectado</em></div>
   <div class="nav-r">
-    <button type="button" class="btn btn-o sm" id="navOpenMail" title="Escríbenos directamente" aria-label="Enviar correo"><svg class="ic" style="width:14px;height:14px;margin-right:4px;vertical-align:-2px"><use href="#i-mail"/></svg><span class="nav-btn-txt">Enviar correo</span></button>
     <button type="button" class="btn btn-o sm" id="navPanel">Ingresar</button>
     <button type="button" class="btn btn-y sm" id="navHelpBtn" aria-label="Pedir ayuda inmediata">Pedir ayuda</button>
     <button type="button" class="btn btn-o sm nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" title="Menú">
@@ -1571,11 +1484,9 @@ a[data-go],a[data-act]{cursor:pointer}
 <!-- ============ HERO ============ -->
 <div class="hero-wrap" id="inicio" data-obj="logo" data-x="2.75" data-y=".5" data-s="1">
   <section class="hero" aria-label="Portada">
-    <div class="grid-bg" aria-hidden="true"></div>
     <div class="hero-inner" data-hfade>
       <div class="hero-copy">
-        <span class="pill"><i></i>Seguridad · Reparación de Errores · Mantenimiento WordPress 24/7</span>
-        <h1>¿Tu WordPress fue <span class="glitch" data-text="hackeado">hackeado</span> o falló? Lo dejamos limpio y operativo hoy.</h1>
+        <h1>¿Tu WordPress fue <span class="glitch">hackeado</span> o falló? Lo dejamos limpio y operativo hoy.</h1>
         <p class="lead">Eliminamos malware y backdoors, <strong>reparamos errores críticos (pantalla blanca, caídas, plugins rotos)</strong> y brindamos <strong>mantenimiento preventivo continuo</strong> para que tu negocio nunca se detenga.</p>
         <div class="cta-row">
           <a class="btn btn-y" href="#contacto">Pedir diagnóstico gratis</a>
@@ -1589,10 +1500,6 @@ a[data-go],a[data-act]{cursor:pointer}
         </ul>
       </div>
     </div>
-    <aside class="term" data-hfade aria-hidden="true">
-      <div class="term-bar"><i></i><i></i><i></i><span>triage · tu-sitio.com</span></div>
-      <div class="term-body" id="termBody"></div>
-    </aside>
     <div class="cue" data-hfade aria-hidden="true"><i></i><span>Baja para ver cómo lo curamos</span></div>
   </section>
 </div>
@@ -1698,38 +1605,39 @@ a[data-go],a[data-act]{cursor:pointer}
     </div>
     <div class="st-right" aria-hidden="true">
       <div class="hud">
-        <div class="hud-h"><i></i><i></i><i></i><span id="hudTitle">triage.log</span></div>
+        <div class="hud-h"><span id="hudTitle">Fase 01 · Triage</span><span class="hud-tag">Protocolo NexaGuard</span></div>
         <div class="hud-b">
           <div class="hp on">
-            <div class="ln k-m" style="--i:0">$ triage --profundo tu-sitio.com</div>
-            <div class="ln k-e" style="--i:1">! núcleo: 3 archivos alterados</div>
-            <div class="ln k-e" style="--i:2">! uploads/2024/.cache.php → webshell</div>
-            <div class="ln k-e" style="--i:3">! footer.php → iframe inyectado</div>
-            <div class="ln k-e" style="--i:4">! usuario desconocido: wp_support_9</div>
-            <div class="ln k-o" style="--i:5">✓ vector de entrada: plugin sin actualizar</div>
+            <ul class="brief-list">
+              <li class="ln brief-row" style="--i:0"><b>Auditoría de núcleo y archivos</b><span>Comparación vs. WordPress.org</span></li>
+              <li class="ln brief-row" style="--i:1"><b>Inspección de uploads y temas</b><span>Búsqueda de webshells y loaders</span></li>
+              <li class="ln brief-row" style="--i:2"><b>Revisión de base de datos</b><span>Opciones y cuentas admin</span></li>
+              <li class="ln brief-row ok" style="--i:3"><b>Entregable</b><span>Vector de entrada identificado</span></li>
+            </ul>
           </div>
           <div class="hp">
-            <div class="ln k-m" style="--i:0">$ respaldo --forense</div>
-            <div class="ln" style="--i:1">Archivos<div class="bar" style="--w:100%"><i></i></div></div>
-            <div class="ln" style="--i:2">Base de datos<div class="bar" style="--w:100%"><i></i></div></div>
-            <div class="ln k-o" style="--i:3">✓ Copia guardada fuera del servidor</div>
-            <div class="ln k-w" style="--i:4">~ Modo mantenimiento activo</div>
+            <ul class="brief-list">
+              <li class="ln brief-row" style="--i:0"><b>Respaldo completo de archivos</b><span>Copia cifrada fuera del servidor</span></li>
+              <li class="ln brief-row" style="--i:1"><b>Volcado íntegro de MySQL</b><span>Punto de restauración previo</span></li>
+              <li class="ln brief-row" style="--i:2"><b>Aislamiento temporal</b><span>Modo mantenimiento seguro (503)</span></li>
+              <li class="ln brief-row ok" style="--i:3"><b>Garantía de contenido</b><span>Entradas y pedidos intactos</span></li>
+            </ul>
           </div>
           <div class="hp">
-            <div class="ln df-r" style="--i:0">- eval(base64_decode('QkFDS0RPT1I='));</div>
-            <div class="ln df-r" style="--i:1">- &lt;iframe src="//spam.invalid" hidden&gt;</div>
-            <div class="ln df-r" style="--i:2">- usuario wp_support_9</div>
-            <div class="ln df-a" style="--i:3">+ núcleo restaurado desde wordpress.org</div>
-            <div class="ln df-a" style="--i:4">+ plugins reinstalados (repositorio oficial)</div>
-            <div class="ln k-o" style="--i:5">✓ 0 amenazas encontradas</div>
+            <ul class="brief-list">
+              <li class="ln brief-row" style="--i:0"><b>Erradicación de código malicioso</b><span>Backdoors, iframes y spam SEO</span></li>
+              <li class="ln brief-row" style="--i:1"><b>Reemplazo de núcleo y plugins</b><span>Instalación desde fuentes oficiales</span></li>
+              <li class="ln brief-row" style="--i:2"><b>Limpieza de usuarios y cron</b><span>Expulsión de accesos no autorizados</span></li>
+              <li class="ln brief-row ok" style="--i:3"><b>Verificación post-limpieza</b><span>Escaneo interno completo</span></li>
+            </ul>
           </div>
           <div class="hp">
-            <div class="ln k-o" style="--i:0">✓ Firewall (WAF) activo</div>
-            <div class="ln k-o" style="--i:1">✓ 2FA para administradores</div>
-            <div class="ln k-o" style="--i:2">✓ Permisos y wp-config endurecidos</div>
-            <div class="ln k-o" style="--i:3">✓ Backups diarios fuera del servidor</div>
-            <div class="ln k-o" style="--i:4">✓ Revisión enviada a Google</div>
-            <div class="ln k-o" style="--i:5">✓ Monitoreo activo por 30 días</div>
+            <ul class="brief-list">
+              <li class="ln brief-row" style="--i:0"><b>Cortafuegos WAF y 2FA</b><span>Reglas activas en wp-config y .htaccess</span></li>
+              <li class="ln brief-row" style="--i:1"><b>Rotación de claves y sales</b><span>Cierre de sesiones comprometidas</span></li>
+              <li class="ln brief-row" style="--i:2"><b>Revisión en Search Console</b><span>Solicitud de retiro de alertas</span></li>
+              <li class="ln brief-row ok" style="--i:3"><b>Cobertura</b><span>Garantía escrita de 30 días</span></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -1766,13 +1674,13 @@ a[data-go],a[data-act]{cursor:pointer}
         <div class="sc-find" id="scFind" aria-live="polite"></div>
         <div class="sc-plugin-callout" id="scPluginCallout" hidden>
           <div class="sc-plugin-callout-txt">
-            <span class="sc-plugin-badge">🛡️ Plugin Oficial para WordPress</span>
+            <span class="sc-plugin-badge"><svg class="ic" style="width:13px;height:13px"><use href="#i-shield"/></svg> Plugin Oficial para WordPress</span>
             <h4>¿Quieres auditar y desinfectar tu web desde adentro?</h4>
             <p>Descarga <b>NexaGuard Security</b>: atrapa amenazas avanzadas que tu hosting no logra detectar, analiza todos tus archivos PHP, carpetas <code>uploads/</code>, temas, <code>mu-plugins</code> y base de datos para erradicar ClearFake, backdoors y webshells con un clic.</p>
           </div>
           <div class="sc-plugin-acts">
             <a href="/downloads/nexaguard-malware-scanner.zip" class="btn btn-y" download style="text-decoration:none"><svg class="ic"><use href="#i-shield"/></svg>Descargar Plugin Gratis (.zip)</a>
-            <a href="#planes" class="btn btn-o" style="text-decoration:none;border-color:rgba(0,240,255,.4);color:#00f0ff"><svg class="ic"><use href="#i-lock"/></svg>Activar Licencia PRO ($9.99/mes)</a>
+            <a href="#planes" class="btn btn-o" style="text-decoration:none"><svg class="ic"><use href="#i-lock"/></svg>Activar Licencia PRO ($9.99/mes)</a>
           </div>
         </div>
         <div class="res-acts" id="scActions" hidden>
@@ -1787,91 +1695,14 @@ a[data-go],a[data-act]{cursor:pointer}
   </div>
 </section>
 
-<!-- ============ ANTES / DESPUÉS ============ -->
-<section class="sec" id="resultados" data-obj="none" aria-labelledby="t-res">
+<!-- ============ RESULTADOS ============ -->
+<section class="sec" id="resultados" data-obj="none" aria-label="Compromisos del servicio">
   <div class="wrap">
-    <div class="sec-h">
-      <h2 id="t-res">Antes y después de una limpieza</h2>
-      <p class="lead">Mientras bajas, la web se va limpiando. Cuando termine, arrastra el control para comparar.</p>
-    </div>
-    <div data-reveal>
-      <div class="cmp" id="cmp" style="--pos:94%">
-        <div class="pane clean" aria-hidden="true">
-          <div class="chrome"><b class="lk ok">Seguro</b><span class="url">https://verdevivo.com</span></div>
-          <div class="site">
-            <div class="s-top"><span>Tel. +52 55 1234 5678</span><span>Lunes a sábado, de 8:00 a 19:00</span><span>hola@verdevivo.com</span></div>
-            <div class="s-nav">
-              <div class="s-logo"><svg viewBox="0 0 32 32"><path d="M5 27C5 12 14 4 28 4c0 14-8 23-21 23z" fill="#2f9e5b"/><path d="M8 25c5-8 10-12 16-16" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Verde Vivo</div>
-              <nav><span class="on">Inicio</span><span>Servicios</span><span>Proyectos</span><span>Nosotros</span><span>Contacto</span></nav>
-              <span class="s-cta">Pedir presupuesto</span>
-              <span class="s-burger"><i></i><i></i><i></i></span>
-            </div>
-            <div class="s-hero">
-              <div>
-                <span class="s-badge">Jardinería y paisajismo</span>
-                <h4>Diseñamos y cuidamos el jardín que siempre quisiste</h4>
-                <p>Más de 12 años transformando patios, terrazas y jardines. Presupuesto gratis en 24 horas y mantenimiento sin sorpresas.</p>
-                <div class="s-btns"><span class="s-cta">Solicitar presupuesto</span><span class="s-ghost">Ver proyectos</span></div>
-                <div class="s-rate"><i>★★★★★</i>4,9 de 5 · más de 350 jardines</div>
-              </div>
-              <div class="s-art">
-                <svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de un jardín">
-                  <defs>
-                    <linearGradient id="vvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86cfff"/><stop offset="1" stop-color="#eaf8ff"/></linearGradient>
-                    <radialGradient id="vvSun"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>
-                  </defs>
-                  <rect width="600" height="440" fill="url(#vvSky)"/>
-                  <circle cx="470" cy="100" r="96" fill="url(#vvSun)"/><circle cx="470" cy="100" r="34" fill="#ffd96b"/>
-                  <g fill="#fff" opacity=".92"><ellipse cx="150" cy="92" rx="62" ry="16"/><ellipse cx="188" cy="78" rx="38" ry="14"/><ellipse cx="335" cy="150" rx="48" ry="12"/></g>
-                  <path d="M0 250Q120 170 260 235T600 205V440H0Z" fill="#a9dcb3"/>
-                  <path d="M0 292Q160 222 320 286T600 262V440H0Z" fill="#70c486"/>
-                  <path d="M0 342Q200 292 400 342T600 322V440H0Z" fill="#3f9d5f"/>
-                  <path d="M250 440L352 440Q338 386 376 348Q404 318 374 298L338 298Q370 322 338 354Q298 388 250 440Z" fill="#efdcb6"/>
-                  <rect x="86" y="228" width="15" height="118" rx="6" fill="#7a5230"/>
-                  <circle cx="93" cy="212" r="54" fill="#2f8f57"/><circle cx="60" cy="240" r="35" fill="#37a066"/><circle cx="128" cy="240" r="37" fill="#2b8450"/><circle cx="102" cy="184" r="29" fill="#45b476"/>
-                  <rect x="486" y="266" width="10" height="72" rx="4" fill="#7a5230"/><circle cx="491" cy="256" r="35" fill="#2f8f57"/><circle cx="471" cy="274" r="23" fill="#37a066"/>
-                  <ellipse cx="205" cy="348" rx="48" ry="27" fill="#2a7d4b"/><ellipse cx="558" cy="350" rx="52" ry="29" fill="#2a7d4b"/><ellipse cx="200" cy="340" rx="30" ry="16" fill="#35995f"/>
-                  <g><circle cx="38" cy="384" r="7" fill="#ff6f91"/><circle cx="66" cy="404" r="7" fill="#ffd23f"/><circle cx="104" cy="386" r="7" fill="#ffffff"/><circle cx="140" cy="410" r="7" fill="#ff6f91"/><circle cx="176" cy="392" r="7" fill="#b388ff"/><circle cx="424" cy="392" r="7" fill="#ffd23f"/><circle cx="462" cy="412" r="7" fill="#ff6f91"/><circle cx="504" cy="390" r="7" fill="#ffffff"/><circle cx="546" cy="408" r="7" fill="#b388ff"/><circle cx="584" cy="386" r="7" fill="#ffd23f"/></g>
-                </svg>
-                <span class="s-float"><i>✓</i>Presupuesto en 24 horas</span>
-              </div>
-            </div>
-            <div class="s-cards">
-              <div class="s-card">
-                <svg viewBox="0 0 240 130" preserveAspectRatio="xMidYMid slice"><rect width="240" height="130" fill="#d6f0dd"/><rect y="70" width="240" height="60" fill="#8a5d3b"/><g stroke="#3f9d5f" stroke-width="3" stroke-linecap="round"><path d="M30 100V70M70 100V64M110 100V72M150 100V62M190 100V70"/></g><circle cx="30" cy="66" r="9" fill="#ff6f91"/><circle cx="70" cy="60" r="9" fill="#ffd23f"/><circle cx="110" cy="68" r="9" fill="#ff6f91"/><circle cx="150" cy="58" r="9" fill="#b388ff"/><circle cx="190" cy="66" r="9" fill="#ffd23f"/><ellipse cx="120" cy="24" rx="46" ry="11" fill="#fff" opacity=".8"/></svg>
-                <div><b>Diseño de jardines</b><span>Proyectos a medida para patios, terrazas y espacios pequeños.</span></div>
-              </div>
-              <div class="s-card">
-                <svg viewBox="0 0 240 130" preserveAspectRatio="xMidYMid slice"><rect width="240" height="130" fill="#e1f2ff"/><rect y="98" width="240" height="32" fill="#5fb877"/><rect x="56" y="62" width="8" height="40" fill="#7a5230"/><circle cx="60" cy="50" r="24" fill="#2f8f57"/><rect x="116" y="62" width="8" height="40" fill="#7a5230"/><circle cx="120" cy="50" r="24" fill="#37a066"/><rect x="176" y="62" width="8" height="40" fill="#7a5230"/><circle cx="180" cy="50" r="24" fill="#2b8450"/><circle cx="210" cy="24" r="12" fill="#ffd96b"/></svg>
-                <div><b>Poda y mantenimiento</b><span>Cuidado periódico para que tu jardín luzca siempre impecable.</span></div>
-              </div>
-              <div class="s-card">
-                <svg viewBox="0 0 240 130" preserveAspectRatio="xMidYMid slice"><rect width="240" height="130" fill="#d9f1f7"/><rect y="98" width="240" height="32" fill="#5fb877"/><rect x="114" y="84" width="12" height="18" rx="3" fill="#4a5568"/><g fill="none" stroke="#3fa9e0" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"><path d="M120 82Q80 20 40 96"/><path d="M120 82Q100 10 76 96"/><path d="M120 82Q140 10 164 96"/><path d="M120 82Q160 20 200 96"/></g></svg>
-                <div><b>Riego automático</b><span>Instalamos sistemas eficientes que ahorran agua y tiempo.</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="pane hacked" aria-hidden="true">
-          <div class="chrome"><b class="lk bad">No seguro</b><span class="url">https://verdevivo.com</span></div>
-          <div class="hk">
-            <div class="hk-warn">Sitio engañoso delante. Chrome bloqueó esta página.</div>
-            <div class="hk-t">HACKED BY xX_Sh4d0w_Xx</div>
-            <p>Your website has been owned. Contact us to get it back.</p>
-            <div class="hk-ads"><span>CASINO ONLINE +200%</span><span>PILLS CHEAP NOW</span><span>FREE COINS</span></div>
-            <div class="hk-bars"><i></i><i></i><i></i></div>
-          </div>
-        </div>
-        <span class="lbl b">Antes</span><span class="lbl a">Después</span>
-        <div class="hdl" id="hdl" role="slider" tabindex="0" aria-label="Comparar antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="94"><b><svg class="ic"><use href="#i-arrows"/></svg></b></div>
-      </div>
-      <p class="cmp-hint">Arrastra el control amarillo o usa las flechas del teclado.</p>
-    </div>
-    <div class="stats" id="stats">
-      <div class="stat"><b data-count="1200" data-pre="+">0</b><span>sitios recuperados</span></div>
-      <div class="stat"><b data-count="45" data-suf=" min">0</b><span>para la primera respuesta</span></div>
-      <div class="stat"><b data-count="98" data-suf=" %">0</b><span>sin reinfección a 90 días</span></div>
-      <div class="stat"><b data-count="30" data-suf=" días">0</b><span>de garantía</span></div>
+    <div class="stats" id="stats" style="margin-top:0">
+      <div class="stat"><b>Gratis</b><span>diagnóstico inicial sin compromiso</span></div>
+      <div class="stat"><b>100 %</b><span>respaldo previo antes de intervenir</span></div>
+      <div class="stat"><b>30 días</b><span>de garantía escrita en limpieza</span></div>
+      <div class="stat"><b>WP y Woo</b><span>soporte técnico especializado</span></div>
     </div>
   </div>
 </section>
@@ -1881,682 +1712,57 @@ a[data-go],a[data-act]{cursor:pointer}
 <section class="sec" id="plugin" data-obj="none" aria-labelledby="t-plugin" style="padding-top:0">
   <div class="wrap">
     <div class="sec-h">
-      <div style="display:inline-flex;align-items:center;gap:8px;padding:5px 16px;border-radius:999px;background:rgba(255,207,51,0.12);border:1px solid rgba(255,207,51,0.35);color:var(--yellow);font-size:0.8rem;font-weight:700;margin-bottom:12px">
-        <svg class="ic" style="width:14px;height:14px"><use href="#i-shield"/></svg> SOFTWARE OFICIAL PARA WORDPRESS
-      </div>
-      <h2 id="t-plugin">NexaGuard Security: Auditoría Forense & Blindaje Interno</h2>
-      <p class="lead">El escáner remoto detecta síntomas exteriores. Nuestro <b>plugin nativo de WordPress</b> entra hasta la raíz: <b>atrapa las amenazas sofisticadas que tu hosting no logra detectar</b>, analiza cada línea de código PHP, valida la integridad oficial de WordPress.org, erradica inyecciones y blinda tu sitio en tiempo real con un WAF de grado forense.</p>
+      <span class="plugin-kicker" style="margin-bottom:12px"><svg class="ic" style="width:14px;height:14px"><use href="#i-shield"/></svg> Software oficial para WordPress</span>
+      <h2 id="t-plugin">NexaGuard Security: Auditoría Forense y Blindaje Interno</h2>
+      <p class="lead">El escáner remoto detecta síntomas exteriores. Nuestro <b>plugin nativo de WordPress</b> entra hasta la raíz: valida la integridad oficial de WordPress.org, erradica inyecciones y blinda tu sitio en tiempo real.</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:28px">
-      <!-- Tarjeta 1: Escáner de Integridad y Checksums -->
-      <div class="panel" style="padding:28px 24px;border:1px solid var(--line2);border-radius:14px;background:var(--panel)">
-        <div style="font-size:2rem;margin-bottom:12px">🏛️</div>
-        <h3 style="font-size:1.18rem;margin:0 0 8px;color:#fff">Checksums Oficiales & Núcleo</h3>
-        <p style="color:var(--muted);font-size:0.92rem;line-height:1.55;margin:0 0 16px">Compara los hashes criptográficos MD5 de cada archivo con la API oficial de <b>WordPress.org</b>. Si un atacante inyectó una sola línea o colocó un archivo extraño en <code>wp-admin/</code> o <code>wp-includes/</code>, se detecta al instante.</p>
-        <span style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;background:rgba(61,232,164,0.12);color:var(--green);border:1px solid rgba(61,232,164,0.3)">✓ Integridad Criptográfica</span>
-      </div>
-
-      <!-- Tarjeta 2: Erradicación y Sales -->
-      <div class="panel" style="padding:28px 24px;border:1px solid var(--line2);border-radius:14px;background:var(--panel)">
-        <div style="font-size:2rem;margin-bottom:12px">🧹</div>
-        <h3 style="font-size:1.18rem;margin:0 0 8px;color:#fff">Erradicación Quirúrgica & Sales</h3>
-        <p style="color:var(--muted);font-size:0.92rem;line-height:1.55;margin:0 0 16px">Limpia inyecciones de <b>ClearFake, EtherHiding, Balada y Supply Chain</b> sin romper plantillas legítimas. Incluye regeneración de sales en <code>wp-config.php</code> con 1 clic para expulsar sesiones robadas.</p>
-        <span style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;background:rgba(255,207,51,0.12);color:var(--yellow);border:1px solid rgba(255,207,51,0.3)">✓ Limpieza Sin Caídas</span>
-      </div>
-
-      <!-- Tarjeta 3: WAF y Aislamiento de Emergencia -->
-      <div class="panel" style="padding:28px 24px;border:1px solid var(--line2);border-radius:14px;background:var(--panel)">
-        <div style="font-size:2rem;margin-bottom:12px">🛡️</div>
-        <h3 style="font-size:1.18rem;margin:0 0 8px;color:#fff">Cortafuegos WAF & Modo Aislamiento</h3>
-        <p style="color:var(--muted);font-size:0.92rem;line-height:1.55;margin:0 0 16px"><b>Atrapa lo que tu hosting no ve:</b> los firewalls tradicionales del servidor son ciegos ante tráfico C2 moderno. NexaGuard intercepta en tiempo real inyecciones Web3, SQLi, bots y bloquea ejecución de PHP en <code>uploads/</code>.</p>
-        <span style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;background:rgba(255,69,96,0.12);color:var(--red);border:1px solid rgba(255,69,96,0.3)">✓ Bloqueo Perimetral 24/7</span>
-      </div>
-    </div>
-
-    <!-- Bloque Destacado de Autoridad: Más allá de la protección de tu hosting -->
-    <div style="background:linear-gradient(135deg,rgba(15,24,65,0.75),rgba(21,33,79,0.7));border:1px solid rgba(255,207,51,0.3);border-radius:14px;padding:22px 26px;margin-bottom:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,0.3)">
-      <div style="font-size:2.2rem;line-height:1;filter:drop-shadow(0 2px 8px rgba(255,207,51,0.4))">⚡</div>
-      <div style="flex:1;min-width:280px">
-        <h4 style="margin:0 0 6px;font-size:1.08rem;color:#ffcf33;font-weight:800;letter-spacing:-0.01em">Donde los cortafuegos de tu hosting se quedan ciegos, NexaGuard entra en acción</h4>
-        <p style="margin:0;color:#c6d4f8;font-size:0.92rem;line-height:1.6">
-          Los proveedores de hosting y sus módulos genéricos solo reconocen patrones elementales de texto antiguo. <b>NexaGuard inspecciona la ejecución real en el runtime de WordPress:</b> detecta secuestro de RPC en blockchain (EtherHiding), exploits Zero-Day dirigidos a plugins, cargas ClickFix y conexiones de comando y control que burlan por completo los firewalls de tu servidor.
-        </p>
-      </div>
-    </div>
-
-    <!-- ============ TABLA COMPARATIVA ESTÁNDAR VS PRO ============ -->
-    <div class="ng-cmp-wrap" style="margin-bottom:34px">
-      <div style="text-align:center;max-width:750px;margin:0 auto 24px">
-        <span style="display:inline-block;padding:3px 12px;border-radius:999px;font-size:0.75rem;font-weight:800;letter-spacing:0.05em;color:var(--yellow);background:rgba(255,207,51,0.12);border:1px solid rgba(255,207,51,0.3);text-transform:uppercase;margin-bottom:8px">⚖️ Transparencia Total</span>
-        <h3 style="font-size:1.6rem;color:#ffffff;margin:0 0 10px;font-weight:800">Versión Estándar Gratuita vs NexaGuard PRO</h3>
-        <p style="color:#b6c4eb;font-size:0.95rem;line-height:1.5;margin:0">Compara las bondades de nuestra edición comunitaria para WordPress.org frente a la potencia de la suscripción PRO en la nube.</p>
-      </div>
-
-      <!-- ============ VISTA ESCRITORIO (TABLA COMPLETA) ============ -->
-      <div class="ng-cmp-desktop">
-        <div class="table-responsive-box" style="overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid rgba(255,207,51,0.25);box-shadow:0 15px 35px rgba(0,0,0,0.4);background:rgba(14,22,62,0.65)">
-          <table style="width:100%;border-collapse:collapse;min-width:620px;text-align:left;font-size:0.92rem">
-            <thead>
-              <tr style="border-bottom:1.5px solid rgba(255,207,51,0.3);background:rgba(20,31,79,0.85)">
-                <th style="padding:18px 20px;color:#ffffff;font-size:1rem;font-weight:700">Módulos & Capacidades de Seguridad</th>
-                <th style="padding:18px 16px;text-align:center;width:200px">
-                  <div style="color:#ffffff;font-weight:700;font-size:1.05rem">Modo Estándar</div>
-                  <div style="color:#8ba5e3;font-size:0.78rem;font-weight:500">WordPress.org (Gratis)</div>
-                </th>
-                <th style="padding:18px 16px;text-align:center;width:220px;background:rgba(255,207,51,0.08);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <div style="display:inline-flex;align-items:center;gap:6px;color:#ffcf33;font-weight:800;font-size:1.08rem">
-                    <span>⚡ NexaGuard PRO</span>
-                  </div>
-                  <div style="color:#ffeaa7;font-size:0.78rem;font-weight:600">Suscripción Cloud</div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- 1. Escáner Forense Profundo -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Escáner Forense Profundo</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Inspección de archivos PHP, temas, plugins, uploads y tablas wp_options</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.12);color:#3de8a4;font-weight:700;font-size:0.82rem;border:1px solid rgba(61,232,164,0.3)">✓ Ilimitado (Manual)</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Ilimitado (Auto + Cloud Intel)</span>
-                </td>
-              </tr>
-
-              <!-- 2. Integridad del Núcleo (Sentinel) -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Integridad del Núcleo (Sentinel)</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Auditoría de archivos vitales con hashes criptográficos SHA-256 de WordPress.org</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.12);color:#3de8a4;font-weight:700;font-size:0.82rem;border:1px solid rgba(61,232,164,0.3)">✓ Auditoría Local</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Vigilancia Activa 24/7 en Vivo</span>
-                </td>
-              </tr>
-
-              <!-- 3. Reconstrucción Oficial de Archivos Vitales -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Reconstrucción Oficial de Archivos Vitales</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Restaura archivos clave (index.php, wp-load, etc.) con copias oficiales inmaculadas de WordPress.org</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,69,96,0.12);color:#ff6b81;font-weight:700;font-size:0.82rem;border:1px solid rgba(255,69,96,0.3)">✕ Solo detección (Manual)</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Reconstrucción Oficial 1-Clic</span>
-                </td>
-              </tr>
-
-              <!-- 4. Endurecimiento de Permisos (Hardening 1-Clic) -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Endurecimiento de Permisos (Hardening 1-Clic)</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Sella wp-config.php en modo solo-lectura estricto (0440 / 0640) contra troyanos</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,69,96,0.12);color:#ff6b81;font-weight:700;font-size:0.82rem;border:1px solid rgba(255,69,96,0.3)">✕ Configuración manual en hosting</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Endurecimiento Automático 1-Clic</span>
-                </td>
-              </tr>
-
-              <!-- 5. Erradicación Quirúrgica & Cuarentena -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Erradicación Quirúrgica & Cuarentena</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Aislamiento seguro con Deny from all y restauración con 1 clic</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.12);color:#3de8a4;font-weight:700;font-size:0.82rem;border:1px solid rgba(61,232,164,0.3)">✓ Incluido (Sin límites)</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Incluido + Asistencia Forense</span>
-                </td>
-              </tr>
-
-              <!-- 6. Reglas Perimetrales de Blindaje (.htaccess) -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Reglas Perimetrales de Blindaje (.htaccess)</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Bloqueo de PHP en /uploads/, denegación de listado de carpetas (-Indexes) y bloqueo de edición de código en panel</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.12);color:#3de8a4;font-weight:700;font-size:0.82rem;border:1px solid rgba(61,232,164,0.3)">✓ 3 Reglas Esenciales Activas</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Blindaje Completo + WAF L7</span>
-                </td>
-              </tr>
-
-              <!-- 7. Protección Anti-Espionaje de Usuarios (REST API) -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Protección Anti-Espionaje de Usuarios (REST API)</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Impide que atacantes y bots rastreen usuarios administradores a través de /wp-json/wp/v2/users</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.12);color:#3de8a4;font-weight:700;font-size:0.82rem;border:1px solid rgba(61,232,164,0.3)">✓ Protección Básica Activa</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Anti-Reconnaissance Avanzado</span>
-                </td>
-              </tr>
-
-              <!-- 8. Bloqueo Total de XML-RPC y Ocultación de Versión -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Bloqueo Total de XML-RPC y Ocultación de Versión</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Cierra la puerta de enlace xmlrpc.php (ataques de amplificación DDoS) y oculta la versión de WP</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,69,96,0.12);color:#ff6b81;font-weight:700;font-size:0.82rem;border:1px solid rgba(255,69,96,0.3)">✕ No disponible</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Bloqueo Total + Cloaking de Versión</span>
-                </td>
-              </tr>
-
-              <!-- 9. Cortafuegos WAF Inteligente en Runtime (PHP / L7) -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Cortafuegos WAF Inteligente en Runtime (PHP / L7)</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Filtrado en milisegundos contra Inyecciones SQL, XSS, Path Traversal, RCE y bots maliciosos</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,69,96,0.12);color:#ff6b81;font-weight:700;font-size:0.82rem;border:1px solid rgba(255,69,96,0.3)">✕ No disponible</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ WAF L7 Activo en Tiempo Real</span>
-                </td>
-              </tr>
-
-              <!-- 10. Filtro Activo Anti-ClearFake & Falsos Captchas -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Filtro Activo Anti-ClearFake & Falsos Captchas</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Inspecciona el HTML de salida y neutraliza al vuelo popups fraudulentos y scripts Web3 maliciosos</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,69,96,0.12);color:#ff6b81;font-weight:700;font-size:0.82rem;border:1px solid rgba(255,69,96,0.3)">✕ No disponible</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Filtro en Vivo de Salida HTML</span>
-                </td>
-              </tr>
-
-              <!-- 11. Protección Anti Fuerza Bruta & Auto-Jail de IPs -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Protección Anti Fuerza Bruta & Auto-Jail de IPs</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Límite configurable de reintentos y encarcelamiento perimetral automático de atacantes</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,69,96,0.12);color:#ff6b81;font-weight:700;font-size:0.82rem;border:1px solid rgba(255,69,96,0.3)">✕ No disponible</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Auto-Jail Perimetral Autónomo</span>
-                </td>
-              </tr>
-
-              <!-- 12. Trampas Honeypot (Tripwire Perimetral) -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Trampas Honeypot (Tripwire Perimetral)</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Enlaces trampa invisibles para escáneres maliciosos con expulsión y baneo instantáneo</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,69,96,0.12);color:#ff6b81;font-weight:700;font-size:0.82rem;border:1px solid rgba(255,69,96,0.3)">✕ No disponible</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Honeypot Activo con Baneo Inmediato</span>
-                </td>
-              </tr>
-
-              <!-- 13. Ocultar wp-login.php (Ruta de Acceso Secreta) -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Ocultar wp-login.php (Ruta de Acceso Secreta)</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Sustituye la ruta por defecto por un slug privado personalizado (ej: /acceso-seguro/)</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,69,96,0.12);color:#ff6b81;font-weight:700;font-size:0.82rem;border:1px solid rgba(255,69,96,0.3)">✕ Ruta estándar wp-login.php</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Slug Secreto Personalizado</span>
-                </td>
-              </tr>
-
-              <!-- 14. Personalizador Visual de Login (3 Plantillas) -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Personalizador Visual de Login (3 Plantillas)</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">3 Plantillas corporativas (Deep Navy, Cyber Dark, Matrix), logo personalizado y aviso de seguridad</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,69,96,0.12);color:#ff6b81;font-weight:700;font-size:0.82rem;border:1px solid rgba(255,69,96,0.3)">✕ Pantalla estándar de WP</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ 3 Plantillas Visuales + Logo Personalizado</span>
-                </td>
-              </tr>
-
-              <!-- 15. Modo Aislamiento de Emergencia (Lockdown 503) -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Modo Aislamiento de Emergencia (Lockdown 503)</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Pantalla de mantenimiento blindada para desinfección forense sin perder posicionamiento en Google</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,69,96,0.12);color:#ff6b81;font-weight:700;font-size:0.82rem;border:1px solid rgba(255,69,96,0.3)">✕ No disponible</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Aislamiento Seguro en 1 Clic</span>
-                </td>
-              </tr>
-
-              <!-- 16. Vigilancia Automatizada & Alertas (Email / Webhooks) -->
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Vigilancia Automatizada & Alertas (Email / Webhooks)</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Monitoreo programado, avisos de acceso de administradores y webhooks en tiempo real</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.12);color:#3de8a4;font-weight:700;font-size:0.82rem;border:1px solid rgba(61,232,164,0.3)">✓ Escaneo Diario (WP-Cron)</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Vigilancia 24/7 + Alertas Inmediatas</span>
-                </td>
-              </tr>
-
-              <!-- 17. Soporte Prioritario & Rescate Forense Humano -->
-              <tr style="background:rgba(255,255,255,0.015)">
-                <td style="padding:14px 20px;color:#e1ebff;font-weight:500">
-                  <strong>Soporte Prioritario & Rescate Forense Humano</strong>
-                  <div style="font-size:0.8rem;color:#94a6d1">Intervención directa por ingenieros forenses si tu sitio sufre una intrusión persistente</div>
-                </td>
-                <td style="padding:14px 16px;text-align:center">
-                  <span style="display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:rgba(255,69,96,0.12);color:#ff6b81;font-weight:700;font-size:0.82rem;border:1px solid rgba(255,69,96,0.3)">✕ Foros de la Comunidad WP.org</span>
-                </td>
-                <td style="padding:14px 16px;text-align:center;background:rgba(255,207,51,0.04);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(61,232,164,0.18);color:#3de8a4;font-weight:800;font-size:0.82rem;border:1px solid rgba(61,232,164,0.4)">✓ Asistencia Prioritaria (&lt; 2h)</span>
-                </td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr style="background:rgba(20,31,79,0.9);border-top:1.5px solid rgba(255,207,51,0.3)">
-                <td style="padding:16px 20px;color:#b6c4eb;font-size:0.85rem">
-                  ¿Tienes dudas sobre qué edición necesitas? Nuestro diagnóstico remoto siempre es 100% gratuito.
-                </td>
-                <td style="padding:16px;text-align:center">
-                  <a href="/downloads/nexaguard-malware-scanner.zip" class="btn btn-o" download style="font-size:0.82rem;padding:7px 14px;text-decoration:none;display:inline-block">Obtener Gratis</a>
-                </td>
-                <td style="padding:16px;text-align:center;background:rgba(255,207,51,0.06);border-left:1px solid rgba(255,207,51,0.25);border-right:1px solid rgba(255,207,51,0.25)">
-                  <a href="#planes" class="btn btn-y" style="font-size:0.82rem;padding:7px 16px;text-decoration:none;display:inline-block">Obtener PRO ›</a>
-                </td>
-              </tr>
-            </tfoot>
-          </table>
+    <div class="plugin-split">
+      <!-- Bloque principal izquierdo: Integridad y Erradicación -->
+      <article class="plugin-card plugin-card-main">
+        <div style="display:grid;gap:14px">
+          <div class="plugin-ico"><svg class="ic"><use href="#i-shield-check"/></svg></div>
+          <h3 style="font-size:1.28rem;margin:0;color:#fff">Integridad del Núcleo y Erradicación Quirúrgica</h3>
+          <p style="color:var(--muted);font-size:0.94rem;line-height:1.6;margin:0">Compara los hashes de cada archivo del núcleo con la API oficial de <b>WordPress.org</b> y localiza código inyectado en temas, plugins y base de datos sin romper tu diseño ni perder pedidos.</p>
+          <ul class="plugin-list">
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Detección de archivos alterados o extraños en <code>wp-admin/</code> y <code>wp-includes/</code></span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Limpieza de inyecciones ClearFake, EtherHiding, Balada y loaders en base de datos</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span>Regeneración de sales en <code>wp-config.php</code> para cerrar sesiones robadas</span></li>
+          </ul>
         </div>
-      </div>
+        <span class="plugin-kicker" style="margin-top:8px;color:var(--green);background:rgba(61,232,164,.08);border-color:rgba(61,232,164,.28)">Inspección en código fuente y base de datos</span>
+      </article>
 
-      <!-- ============ VISTA MÓVIL (TARJETAS SIN CORTE) ============ -->
-      <div class="ng-cmp-mobile">
-        <!-- Top bar resumen -->
-        <div class="ng-m-top-bar">
-          <div class="ng-m-top-col">
-            <div>
-              <div style="color:#ffffff;font-size:0.86rem;font-weight:700">Modo Estándar</div>
-              <div style="color:#8ba5e3;font-size:0.7rem;font-weight:500">WordPress.org (Gratis)</div>
-            </div>
-            <a href="/downloads/nexaguard-malware-scanner.zip" download class="btn btn-o" style="margin-top:8px;font-size:0.75rem;padding:6px 10px;text-decoration:none;width:100%">Obtener Gratis</a>
+      <!-- Columna derecha apilada: WAF + Cobertura sobre hosting -->
+      <div class="plugin-stack">
+        <article class="plugin-card">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="plugin-ico"><svg class="ic"><use href="#i-lock"/></svg></div>
+            <h3 style="font-size:1.12rem;margin:0;color:#fff">Cortafuegos WAF y Modo Aislamiento</h3>
           </div>
-          <div class="ng-m-top-divider"></div>
-          <div class="ng-m-top-col">
-            <div>
-              <div style="color:#ffcf33;font-size:0.88rem;font-weight:800">⚡ NexaGuard PRO</div>
-              <div style="color:#ffeaa7;font-size:0.7rem;font-weight:600">Suscripción Cloud</div>
-            </div>
-            <a href="#planes" class="btn btn-y" style="margin-top:8px;font-size:0.75rem;padding:6px 10px;text-decoration:none;width:100%">Obtener PRO ›</a>
-          </div>
-        </div>
+          <p style="color:var(--muted);font-size:0.9rem;line-height:1.55;margin:0">Intercepta en tiempo real inyecciones Web3, SQLi, bots automatizados y bloquea la ejecución de PHP dentro de <code>wp-content/uploads/</code>.</p>
+          <span class="plugin-kicker">Bloqueo perimetral en runtime</span>
+        </article>
 
-        <!-- 1. Escáner Forense Profundo -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Escáner Forense Profundo</strong>
-            <small>Inspección de archivos PHP, temas, plugins, uploads y tablas wp_options</small>
+        <article class="plugin-card" style="background:#0d1538;border-color:rgba(255,207,51,.3)">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="plugin-ico"><svg class="ic"><use href="#i-activity"/></svg></div>
+            <h3 style="font-size:1.08rem;margin:0;color:var(--yellow)">Donde el firewall de tu hosting no llega</h3>
           </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge ok">✓ Ilimitado (Manual)</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Ilimitado (Auto + Cloud Intel)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. Integridad del Núcleo (Sentinel) -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Integridad del Núcleo (Sentinel)</strong>
-            <small>Auditoría de archivos vitales con hashes criptográficos SHA-256 de WordPress.org</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge ok">✓ Auditoría Local</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Vigilancia Activa 24/7 en Vivo</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Reconstrucción Oficial de Archivos Vitales -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Reconstrucción Oficial de Archivos Vitales</strong>
-            <small>Restaura archivos clave (index.php, wp-load, etc.) con copias oficiales inmaculadas de WordPress.org</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge no">✕ Solo detección (Manual)</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Reconstrucción Oficial 1-Clic</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Endurecimiento de Permisos (Hardening 1-Clic) -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Endurecimiento de Permisos (Hardening 1-Clic)</strong>
-            <small>Sella wp-config.php en modo solo-lectura estricto (0440 / 0640) contra troyanos</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge no">✕ Configuración manual en hosting</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Endurecimiento Automático 1-Clic</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Erradicación Quirúrgica & Cuarentena -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Erradicación Quirúrgica & Cuarentena</strong>
-            <small>Aislamiento seguro con Deny from all y restauración con 1 clic</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge ok">✓ Incluido (Sin límites)</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Incluido + Asistencia Forense</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. Reglas Perimetrales de Blindaje (.htaccess) -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Reglas Perimetrales de Blindaje (.htaccess)</strong>
-            <small>Bloqueo de PHP en /uploads/, denegación de listado (-Indexes) y bloqueo edición en admin</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge ok">✓ 3 Reglas Esenciales Activas</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Blindaje Completo + WAF L7</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7. Protección Anti-Espionaje de Usuarios (REST API) -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Protección Anti-Espionaje de Usuarios</strong>
-            <small>Impide que atacantes y bots rastreen administradores a través de /wp-json/wp/v2/users</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge ok">✓ Protección Básica Activa</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Anti-Reconnaissance Avanzado</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 8. Bloqueo Total de XML-RPC y Ocultación de Versión -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Bloqueo XML-RPC y Ocultación Versión</strong>
-            <small>Cierra la puerta xmlrpc.php (ataques DDoS masivos) y oculta versión de WP</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge no">✕ No disponible</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Bloqueo + Cloaking Total</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 9. Cortafuegos WAF Inteligente en Runtime (PHP / L7) -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Cortafuegos WAF en Runtime (PHP / L7)</strong>
-            <small>Filtrado en milisegundos contra Inyecciones SQL, XSS, Path Traversal, RCE y bots</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge no">✕ No disponible</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ WAF L7 Activo en Tiempo Real</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 10. Filtro Activo Anti-ClearFake & Falsos Captchas -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Filtro Anti-ClearFake & Falsos Captchas</strong>
-            <small>Inspecciona el HTML de salida y neutraliza al vuelo popups y scripts Web3 maliciosos</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge no">✕ No disponible</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Filtro en Vivo de Salida HTML</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 11. Protección Anti Fuerza Bruta & Auto-Jail de IPs -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Anti Fuerza Bruta & Auto-Jail de IPs</strong>
-            <small>Límite configurable de reintentos y encarcelamiento perimetral automático</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge no">✕ No disponible</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Auto-Jail Autónomo</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 12. Trampas Honeypot (Tripwire Perimetral) -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Trampas Honeypot (Tripwire Perimetral)</strong>
-            <small>Enlaces trampa invisibles para escáneres con expulsión y baneo instantáneo</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge no">✕ No disponible</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Honeypot Activo con Baneo</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 13. Ocultar wp-login.php (Ruta de Acceso Secreta) -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Ocultar wp-login.php (Ruta Secreta)</strong>
-            <small>Sustituye la ruta por defecto por un slug privado personalizado (/acceso-seguro/)</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge no">✕ Ruta estándar wp-login.php</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Slug Secreto Personalizado</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 14. Personalizador Visual de Login (3 Plantillas) -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Personalizador Visual de Login</strong>
-            <small>3 Plantillas corporativas (Deep Navy, Cyber Dark, Matrix), logo y aviso de seguridad</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge no">✕ Pantalla estándar de WP</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ 3 Plantillas + Logo Custom</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 15. Modo Aislamiento de Emergencia (Lockdown 503) -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Modo Aislamiento (Lockdown 503)</strong>
-            <small>Pantalla de mantenimiento blindada para desinfectar sin penalizaciones de Google</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge no">✕ No disponible</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Aislamiento Seguro en 1 Clic</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 16. Vigilancia Automatizada & Alertas (Email / Webhooks) -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Vigilancia Automatizada & Alertas</strong>
-            <small>Monitoreo programado, avisos de acceso admin y webhooks en tiempo real</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge ok">✓ Escaneo Diario (WP-Cron)</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Vigilancia 24/7 + Alertas</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 17. Soporte Prioritario & Rescate Forense Humano -->
-        <div class="ng-m-card">
-          <div class="ng-m-head">
-            <strong>Soporte Prioritario & Rescate Forense</strong>
-            <small>Intervención directa por ingenieros forenses si tu sitio sufre una intrusión</small>
-          </div>
-          <div class="ng-m-grid">
-            <div class="ng-m-col std">
-              <span class="ng-m-col-lbl">Estándar</span>
-              <span class="ng-m-badge no">✕ Foros Comunidad WP.org</span>
-            </div>
-            <div class="ng-m-col pro">
-              <span class="ng-m-col-lbl">NexaGuard PRO</span>
-              <span class="ng-m-badge pro-ok">✓ Asistencia Prioritaria (&lt; 2h)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Footer Móvil -->
-        <div class="ng-m-footer">
-          <p style="color:#b6c4eb;font-size:0.84rem;line-height:1.45;margin:0 0 14px">
-            ¿Tienes dudas sobre qué edición necesitas? Nuestro diagnóstico remoto siempre es 100% gratuito.
-          </p>
-          <div style="display:flex;gap:10px;justify-content:center">
-            <a href="/downloads/nexaguard-malware-scanner.zip" class="btn btn-o" download style="font-size:0.82rem;padding:9px 12px;flex:1;text-decoration:none;text-align:center">Obtener Gratis</a>
-            <a href="#planes" class="btn btn-y" style="font-size:0.82rem;padding:9px 12px;flex:1;text-decoration:none;text-align:center">Obtener PRO ›</a>
-          </div>
-        </div>
+          <p style="color:#c6d4f8;font-size:0.9rem;line-height:1.55;margin:0">Los módulos genéricos del servidor solo filtran firmas antiguas. <b>NexaGuard inspecciona la ejecución real en PHP</b> para frenar exploits dirigidos a plugins y cargas ClickFix.</p>
+        </article>
       </div>
     </div>
 
     <!-- Banner de descarga y llamada a la acción -->
-    <div style="background:linear-gradient(135deg,rgba(21,33,79,0.85),rgba(11,18,53,0.95));border:1.5px solid var(--yellow);border-radius:16px;padding:clamp(22px,3vw,34px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;box-shadow:0 20px 50px rgba(0,0,0,0.5)">
+    <div style="background:#0b1235;border:1px solid var(--line2);border-top:3px solid var(--yellow);border-radius:12px;padding:clamp(22px,3vw,32px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
       <div style="max-width:650px">
-        <h3 style="margin:0 0 8px;font-size:1.35rem;color:#ffffff">Instálalo gratis hoy mismo en tu WordPress</h3>
-        <p style="margin:0;color:#cdd6f5;font-size:0.95rem;line-height:1.55">Incluye el motor forense local completo, detección heurística de nulled packers, webshells, análisis de base de datos y auditoría de administradores ocultos.</p>
+        <h3 style="margin:0 0 8px;font-size:1.3rem;color:#ffffff">Instálalo gratis hoy mismo en tu WordPress</h3>
+        <p style="margin:0;color:#cdd6f5;font-size:0.94rem;line-height:1.55">Incluye el motor forense local completo, detección de webshells, análisis de base de datos y auditoría de administradores ocultos.</p>
       </div>
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
         <a href="/downloads/nexaguard-malware-scanner.zip" class="btn btn-y" download style="text-decoration:none"><svg class="ic"><use href="#i-shield"/></svg>Descargar Plugin (.zip)</a>
-        <a href="#planes" class="btn btn-o" style="text-decoration:none">Ver Planes y Licencias PRO ›</a>
+        <a href="#planes" class="btn btn-o" style="text-decoration:none">Ver Planes y Licencias PRO</a>
       </div>
     </div>
   </div>
@@ -2569,133 +1775,152 @@ a[data-go],a[data-act]{cursor:pointer}
       <h2 id="t-plan">Precios claros, sin letra chica</h2>
       <p class="lead">Elige un punto de partida. El diagnóstico es gratis y la cotización final se confirma antes de tocar nada.</p>
     </div>
-    <!-- Switcher Facturación Mensual / Anual -->
-    <div class="billing-switcher-container">
-      <div class="billing-switcher-box">
-        <button type="button" class="billing-toggle-btn active" id="btnBillMonthly">
-          <span>📅 Facturación Mensual</span>
+    <!-- Selector de intención: Rescate vs Protección -->
+    <div class="plan-intent-tabs">
+      <div class="plan-intent-box" role="tablist" aria-label="Tipo de solución">
+        <button type="button" class="plan-intent-btn" role="tab" id="tabPlanRescue" data-plan-tab="rescue" aria-selected="true" aria-controls="plansPanelRescue">
+          <svg class="ic"><use href="#i-wrench"/></svg><span>Mi web está hackeada o con error</span>
         </button>
-        <button type="button" class="billing-toggle-btn" id="btnBillAnnual">
-          <span>⭐ Facturación Anual</span>
-          <span class="billing-save-badge">Ahorra hasta 25% · 2 Meses Gratis</span>
+        <button type="button" class="plan-intent-btn" role="tab" id="tabPlanProtect" data-plan-tab="protect" aria-selected="false" aria-controls="plansPanelProtect">
+          <svg class="ic"><use href="#i-shield"/></svg><span>Proteger mi web o varias webs</span>
         </button>
       </div>
     </div>
 
-    <div class="plans" id="plansGrid">
-      <article class="plan" id="cardFree" style="border-top:3px solid var(--green)">
-        <span class="tag-sub" style="color:var(--green);background:rgba(61,232,164,.08);border-color:rgba(61,232,164,.35)">Plugin Free 100%</span>
-        <h3>Plan Gratuito</h3>
-        <p class="d">Diagnóstico forense y escáner de seguridad esencial para tu WordPress.</p>
-        <div class="price">$0<small>gratis para siempre</small></div>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg>Plugin Oficial NexaGuard Security (.zip)</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Escáner de Malware &amp; Backdoors local</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Auditoría forense remota en 15 segundos</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Firewall WAF básico anti-inyecciones</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Sin tarjeta de crédito requerida</li>
-        </ul>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto">
-          <a class="btn btn-y" href="/downloads/nexaguard-malware-scanner.zip" download style="text-decoration:none;text-align:center"><svg class="ic"><use href="#i-shield"/></svg>Descargar Plugin (.zip)</a>
-          <a class="btn btn-o" href="#contacto" data-plan="Plan Gratuito" data-pid="free" style="font-size:0.82rem;padding:6px 10px;text-align:center;border-color:rgba(61,232,164,.35);color:var(--green)">Crear Cuenta Gratis ($0)</a>
+    <!-- Panel 1: Servicios de Rescate / Reparación (Pago único) -->
+    <div class="plan-panel" id="plansPanelRescue" role="tabpanel" aria-labelledby="tabPlanRescue">
+      <div class="plans">
+        <article class="plan" id="cardExpress">
+          <span class="tag-sub">Servicio Urgente · Errores Web</span>
+          <h3>Reparación Express</h3>
+          <p class="d">Para webs con pantalla blanca, error 500, plugins rotos o fallos en WooCommerce.</p>
+          <div class="price">$49<small>pago único</small></div>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Diagnóstico y análisis forense de logs en vivo</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Arreglo de pantalla blanca (WSoD) y error 500</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Resolución de conflictos en plugins y temas</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Respaldo preventivo completo de seguridad</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>30 días de garantía total sobre la reparación</li>
+            <li><svg class="ic"><use href="#i-check"/></svg><strong>Opción de añadir mantenimiento preventivo continuo ($39/mes)</strong></li>
+          </ul>
+          <a class="btn btn-o" href="#contacto" id="btnExpress" data-plan="Reparación Express" data-pid="reparacion_express">Elegir Reparación Express</a>
+        </article>
+
+        <article class="plan feat" id="cardBlindaje">
+          <span class="tag">El más elegido</span>
+          <h3>Rescate + Blindaje</h3>
+          <p class="d">Limpiamos y protegemos para que no se repita.</p>
+          <div class="price">$189<small>pago único</small></div>
+          <span class="price-subtext" style="color:#0b1030;font-weight:800">Incluye 1 Año Completo de Licencia PRO</span>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Todo lo del plan Rescate</li>
+            <li><svg class="ic"><use href="#i-check"/></svg><strong>1 Año Completo de Licencia PRO</strong></li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Firewall (WAF) y 2FA configurados</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>wp-config y permisos endurecidos</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Revisión de Google y 30 días de garantía</li>
+          </ul>
+          <a class="btn" href="#contacto" id="btnBlindaje" data-plan="Rescate + Blindaje" data-pid="blindaje">Elegir Rescate + Blindaje</a>
+        </article>
+
+        <article class="plan" id="cardRescate">
+          <span class="tag-sub">Servicio Urgente · Desinfección</span>
+          <h3>Rescate de Malware</h3>
+          <p class="d">Para sitios hackeados, con redirecciones o virus que necesitan limpieza forense.</p>
+          <div class="price">$89<small>pago único</small></div>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Limpieza forense de archivos y DB</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Plugin NexaGuard Security incluido</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Reparación de errores del sitio</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Informe forense de intrusiones</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>3 análisis del escáner por mes</li>
+          </ul>
+          <a class="btn btn-o" href="#contacto" id="btnRescate" data-plan="Rescate" data-pid="rescate">Elegir Rescate</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- Panel 2: Plugin & Protección Continua (Mensual / Anual) -->
+    <div class="plan-panel" id="plansPanelProtect" role="tabpanel" aria-labelledby="tabPlanProtect" hidden>
+      <!-- Switcher Facturación Mensual / Anual -->
+      <div class="billing-switcher-container" id="billingSwitcherWrap">
+        <div class="billing-switcher-box">
+          <button type="button" class="billing-toggle-btn active" id="btnBillMonthly">
+            <span>Facturación Mensual</span>
+          </button>
+          <button type="button" class="billing-toggle-btn" id="btnBillAnnual">
+            <span>Facturación Anual</span>
+            <span class="billing-save-badge">Ahorra hasta 25% · 2 Meses Gratis</span>
+          </button>
         </div>
-      </article>
+      </div>
 
-      <article class="plan" id="cardSecurityPro">
-        <span class="tag-sub" id="proTag">Software SaaS</span>
-        <h3 id="proTitle">Plan NexaGuard Security Pro</h3>
-        <p class="d" id="proDesc">Licencia oficial para tu WordPress con Vigilancia 24H activa.</p>
-        <div class="price" id="proPrice">$9.99<small>al mes</small></div>
-        <span class="price-subtext" id="proSubtext" style="display:none"></span>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg>Licencia Oficial NexaGuard PRO</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas activo</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Erradicación de malware con 1 clic</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Radar en la nube contra amenazas</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Actualizaciones continuas de firmas</li>
-        </ul>
-        <a class="btn btn-o" href="#contacto" id="btnPro" data-plan="Plan NexaGuard Security Pro" data-pid="security_pro">Elegir Security Pro</a>
-      </article>
+      <div class="plans" id="plansGrid">
+        <article class="plan" id="cardFree">
+          <span class="tag-sub" style="color:var(--green);background:rgba(61,232,164,.08);border-color:rgba(61,232,164,.28)">Edición Comunitaria</span>
+          <h3>Plan Gratuito</h3>
+          <p class="d">Diagnóstico forense y escáner de seguridad esencial para tu WordPress.</p>
+          <div class="price">$0<small>gratis para siempre</small></div>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Plugin Oficial NexaGuard Security (.zip)</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Escáner de Malware &amp; Backdoors local</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Auditoría forense remota en 15 segundos</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Firewall WAF básico anti-inyecciones</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Sin tarjeta de crédito requerida</li>
+          </ul>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto">
+            <a class="btn btn-y" href="/downloads/nexaguard-malware-scanner.zip" download style="text-decoration:none;text-align:center"><svg class="ic"><use href="#i-shield"/></svg>Descargar Plugin (.zip)</a>
+            <a class="btn btn-o" href="#contacto" data-plan="Plan Gratuito" data-pid="free" style="font-size:0.84rem;padding:8px 10px;text-align:center">Crear Cuenta Gratis ($0)</a>
+          </div>
+        </article>
 
-      <article class="plan" id="cardExpress" style="border-top:3px solid #ffaa00">
-        <span class="tag-sub" style="color:#ffaa00;background:rgba(255,170,0,.08);border-color:rgba(255,170,0,.35)">Servicio Urgente · Errores Web</span>
-        <h3>Reparación Express</h3>
-        <p class="d">Para webs con pantalla blanca, error 500, plugins rotos o fallos en WooCommerce.</p>
-        <div class="price">$49<small>pago único</small></div>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg>Diagnóstico y análisis forense de logs en vivo</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Arreglo de pantalla blanca (WSoD) y error 500</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Resolución de conflictos en plugins y temas</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Respaldo preventivo completo de seguridad</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>30 días de garantía total sobre la reparación</li>
-          <li><svg class="ic"><use href="#i-check"/></svg><strong>Opción de añadir mantenimiento preventivo continuo ($39/mes)</strong></li>
-        </ul>
-        <a class="btn btn-o" href="#contacto" id="btnExpress" data-plan="Reparación Express" data-pid="reparacion_express" style="border-color:rgba(255,170,0,.35);color:#ffaa00">Elegir Reparación Express</a>
-      </article>
+        <article class="plan feat" id="cardSecurityPro">
+          <span class="tag" id="proTag">Recomendado · 1 Sitio</span>
+          <h3 id="proTitle">Plan NexaGuard Security Pro</h3>
+          <p class="d" id="proDesc">Licencia oficial para tu WordPress con Vigilancia 24H activa.</p>
+          <div class="price" id="proPrice">$9.99<small>al mes</small></div>
+          <span class="price-subtext" id="proSubtext" style="display:none;color:#0b1030;font-weight:800"></span>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Licencia Oficial NexaGuard PRO</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas activo</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Erradicación de malware con 1 clic</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Radar en la nube contra amenazas</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Actualizaciones continuas de firmas</li>
+          </ul>
+          <a class="btn" href="#contacto" id="btnPro" data-plan="Plan NexaGuard Security Pro" data-pid="security_pro">Elegir Security Pro</a>
+        </article>
 
-      <article class="plan" id="cardRescate">
-        <span class="tag-sub" style="background:rgba(255,255,255,.08);color:var(--muted)">Servicio Urgente · Desinfección</span>
-        <h3>Rescate de Malware</h3>
-        <p class="d">Para sitios hackeados, con redirecciones o virus que necesitan limpieza forense.</p>
-        <div class="price">$89<small>pago único</small></div>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg>Limpieza forense de archivos y DB</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Plugin NexaGuard Security incluido</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Reparación de errores del sitio</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Informe forense de intrusiones</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>3 análisis del escáner por mes</li>
-        </ul>
-        <a class="btn btn-o" href="#contacto" id="btnRescate" data-plan="Rescate" data-pid="rescate">Elegir Rescate</a>
-      </article>
+        <article class="plan" id="cardGuardian">
+          <span class="tag-sub" id="guardianTag">Mantenimiento & Vigilancia 24/7</span>
+          <h3 id="guardianTitle">Guardián · Mantenimiento</h3>
+          <p class="d" id="guardianDesc">Mantenimiento preventivo continuo, copias de seguridad externas y soporte técnico.</p>
+          <div class="price" id="guardianPrice">$39<small>al mes</small></div>
+          <span class="price-subtext" id="guardianSubtext" style="display:none"></span>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Licencia NexaGuard PRO activa</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas continuo</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Monitoreo diario con alertas automáticas</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Backups diarios fuera del servidor</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Limpiezas y soporte prioritario incluidos</li>
+          </ul>
+          <a class="btn btn-o" href="#contacto" id="btnGuardian" data-plan="Guardián" data-pid="guardian">Elegir Guardián</a>
+        </article>
+      </div>
 
-      <article class="plan feat" id="cardBlindaje">
-        <span class="tag">El más elegido</span>
-        <h3>Rescate + Blindaje</h3>
-        <p class="d">Limpiamos y protegemos para que no se repita.</p>
-        <div class="price">$189<small>pago único</small></div>
-        <span class="price-subtext" style="color:#0b1030;font-weight:800">⭐ Incluye 1 Año Completo de Licencia PRO</span>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg>Todo lo del plan Rescate</li>
-          <li><svg class="ic"><use href="#i-check"/></svg><strong>1 Año Completo de Licencia PRO</strong></li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Firewall (WAF) y 2FA configurados</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>wp-config y permisos endurecidos</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Revisión de Google y 30 días de garantía</li>
-        </ul>
-        <a class="btn" href="#contacto" id="btnBlindaje" data-plan="Rescate + Blindaje" data-pid="blindaje">Elegir Rescate + Blindaje</a>
-      </article>
-
-      <article class="plan" id="cardGuardian">
-        <span class="tag-sub" id="guardianTag">Mantenimiento & Vigilancia 24/7</span>
-        <h3 id="guardianTitle">Guardián · Mantenimiento</h3>
-        <p class="d" id="guardianDesc">Mantenimiento preventivo continuo, copias de seguridad externas y soporte técnico.</p>
-        <div class="price" id="guardianPrice">$39<small>al mes</small></div>
-        <span class="price-subtext" id="guardianSubtext" style="display:none"></span>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg>Licencia NexaGuard PRO activa</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas continuo</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Monitoreo diario con alertas automáticas</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Backups diarios fuera del servidor</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Limpiezas y soporte prioritario incluidos</li>
-        </ul>
-        <a class="btn btn-o" href="#contacto" id="btnGuardian" data-plan="Guardián" data-pid="guardian">Elegir Guardián</a>
-      </article>
-
-      <article class="plan" id="planAgencyCard" style="border-top:3px solid #00f0ff">
-        <span class="tag-sub" style="color:#00f0ff;background:rgba(0,240,255,.08);border-color:rgba(0,240,255,.35)">⭐ Multidominio Agencias</span>
-        <h3 id="agencyTitle">Plan Agencia / Freelancer</h3>
-        <p class="d">1 sola clave maestra para centralizar y proteger los sitios de tus clientes.</p>
-        <div class="price" id="agencyPriceTag">$29.99<small>al mes</small></div>
-        <span class="price-subtext" id="agencySubtext" style="display:none"></span>
-
-        <div style="margin:8px 0 4px;background:rgba(0,240,255,.05);border:1px solid rgba(0,240,255,.2);border-radius:8px;padding:8px">
-          <span style="display:block;font-size:.72rem;color:#00f0ff;font-weight:700;text-transform:uppercase;margin-bottom:6px">Selecciona sitios a proteger:</span>
-          <div style="display:flex;gap:4px;justify-content:center" id="agencyPillsHome" style="flex-wrap:wrap">
-            <button type="button" class="btn btn-y sm btn-agency-opt" style="padding:3px 8px;font-size:.78rem;font-weight:700" data-sites="5">5 Webs</button>
-            <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:3px 8px;font-size:.78rem" data-sites="10">10 Webs</button>
-            <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:3px 8px;font-size:.78rem" data-sites="25">25 Webs</button>
+      <!-- Banner horizontal dedicado para Agencias / Freelancers -->
+      <article class="agency-banner" id="planAgencyCard">
+        <div class="agency-banner-head">
+          <span class="tag-sub">Multidominio · Agencias y Freelancers</span>
+          <h3 id="agencyTitle">Plan Agencia / Freelancer</h3>
+          <p class="d">1 sola clave maestra para centralizar y proteger los sitios de tus clientes.</p>
+          <div style="margin-top:4px;background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:8px;padding:8px">
+            <span style="display:block;font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:6px">Selecciona sitios a proteger:</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap" id="agencyPillsHome">
+              <button type="button" class="btn btn-y sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem;font-weight:700" data-sites="5">5 Webs</button>
+              <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem" data-sites="10">10 Webs</button>
+              <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem" data-sites="25">25 Webs</button>
+            </div>
           </div>
         </div>
-
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg><strong id="agencySitesText" style="color:#fff">Hasta 5 sitios simultáneos ($5.99/web)</strong></li>
           <li><svg class="ic"><use href="#i-check"/></svg>1 Sola Clave Maestra Multisitio</li>
@@ -2703,7 +1928,11 @@ a[data-go],a[data-act]{cursor:pointer}
           <li><svg class="ic"><use href="#i-check"/></svg>Liberación de dominios desde tu panel</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Soporte prioritario para agencias</li>
         </ul>
-        <a class="btn btn-o" href="#contacto" id="btnAgencyHome" data-plan="Plan Agencia / Freelancer" data-pid="agency" data-sites="5">Elegir Plan Agencia</a>
+        <div class="agency-banner-cta">
+          <div class="price" id="agencyPriceTag">$29.99<small>al mes</small></div>
+          <span class="price-subtext" id="agencySubtext" style="display:none"></span>
+          <a class="btn btn-y" href="#contacto" id="btnAgencyHome" data-plan="Plan Agencia / Freelancer" data-pid="agency" data-sites="5" style="width:100%;text-align:center">Elegir Plan Agencia</a>
+        </div>
       </article>
     </div>
     <ol class="after-plan" aria-label="Qué pasa después de elegir tu plan">
@@ -3059,6 +2288,7 @@ a[data-go],a[data-act]{cursor:pointer}
   </div>
   <button type="button" class="st-close" id="stClose" aria-label="Cerrar notificación">&times;</button>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function () {
 'use strict';
@@ -3112,16 +2342,15 @@ function copyText(txt) {
    Estado de scroll y layout
    ===================================================== */
 var VW = innerWidth, VH = innerHeight, y = 0, lastY = 0, vel = 0;
-var L = { secs: [], hs: { top: 0, h: 1, dist: 0 }, st: { top: 0, h: 1 }, cmp: { top: 0 }, docH: 1 };
+var L = { secs: [], hs: { top: 0, h: 1, dist: 0 }, st: { top: 0, h: 1 }, docH: 1 };
 var mouse = { x: 0, y: 0 };
 
 var heroFade = $$('[data-hfade]');
 var nav = $('#nav'), hFill = $('#hFill'), hPct = $('#hPct'), hState = $('#hState');
 var hs = $('#servicios'), hsTrack = $('#hsTrack'), hsProg = $('#hsProg'), pnls = $$('.pnl'), pnlC = [];
 var st = $('#proceso'), stItems = $$('.st-item'), hps = $$('.hp'), stBar = $('#stBar'), hudTitle = $('#hudTitle');
-var HUD = ['triage.log', 'respaldo.log', 'limpieza.diff', 'blindaje.log'];
+var HUD = ['Fase 01 · Triage', 'Fase 02 · Respaldo', 'Fase 03 · Limpieza', 'Fase 04 · Blindaje'];
 var stIdx = -1;
-var cmp = $('#cmp'), hdl = $('#hdl'), cmpTouched = false, cmpPos = 94;
 
 function pageTop(el) { return el.getBoundingClientRect().top + (window.scrollY || 0); }
 
@@ -3138,7 +2367,6 @@ function layout() {
   pnlC = pnls.map(function (p) { return p.offsetLeft + p.offsetWidth / 2; });
   L.hs = { top: pageTop(hs), h: hs.offsetHeight, dist: dist };
   L.st = { top: pageTop(st), h: st.offsetHeight };
-  L.cmp = { top: pageTop(cmp) };
   L.docH = Math.max(1, root.scrollHeight - VH);
   L.secs = $$('[data-obj]').map(function (el) {
     return {
@@ -3499,9 +2727,11 @@ function frame(now) {
   if (pct !== lastPct) {
     lastPct = pct;
     var col = 'hsl(' + Math.round(gp * 128) + ' 90% 58%)';
-    hFill.style.width = pct + '%'; hFill.style.background = col;
-    hPct.textContent = pct + '%';
-    hState.textContent = gp < .3 ? 'Infectado' : gp < .75 ? 'Reparando' : 'Protegido';
+    if (hFill && hPct && hState) {
+      hFill.style.width = pct + '%'; hFill.style.background = col;
+      hPct.textContent = pct + '%';
+      hState.textContent = gp < .3 ? 'Infectado' : gp < .75 ? 'Reparando' : 'Protegido';
+    }
     nav.style.setProperty('--prog', gp.toFixed(3));
     nav.style.setProperty('--pcol', col);
   }
@@ -3546,48 +2776,11 @@ function frame(now) {
     if (Math.abs(sp - lastStP) > .0005) { lastStP = sp; stBar.style.transform = 'scaleX(' + sp.toFixed(3) + ')'; }
   }
 
-  /* Antes/después: el barrido se controla con el scroll hasta que lo tocas */
-  if (!cmpTouched) {
-    var cp = clamp((y - (L.cmp.top - VH * .75)) / (VH * .7));
-    setPos(lerp(94, 20, ease(cp)), true);
-  }
-
   if (scene) {
     try { scene.render(dt, curSec(), vel, mouse, VW, VH); } catch (e) { scene = null; var c = $('#gl'); if (c) c.style.display = 'none'; }
   }
   requestAnimationFrame(frame);
 }
-
-function setPos(v, silent) {
-  v = clamp(v, 0, 100);
-  if (Math.abs(v - cmpPos) < .05 && silent) return;
-  cmpPos = v;
-  cmp.style.setProperty('--pos', v.toFixed(2) + '%');
-  hdl.setAttribute('aria-valuenow', Math.round(v));
-}
-
-/* Control deslizante */
-(function () {
-  var dragging = false;
-  function move(e) {
-    var r = cmp.getBoundingClientRect();
-    setPos((e.clientX - r.left) / r.width * 100);
-  }
-  cmp.addEventListener('pointerdown', function (e) {
-    dragging = true; cmpTouched = true;
-    try { cmp.setPointerCapture(e.pointerId); } catch (x) {}
-    move(e);
-  });
-  cmp.addEventListener('pointermove', function (e) { if (dragging) move(e); });
-  cmp.addEventListener('pointerup', function () { dragging = false; });
-  cmp.addEventListener('pointercancel', function () { dragging = false; });
-  hdl.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      e.preventDefault(); cmpTouched = true;
-      setPos(cmpPos + (e.key === 'ArrowRight' ? 5 : -5));
-    }
-  });
-})();
 
 window.addEventListener('pointermove', function (e) {
   mouse.x = (e.clientX / VW - .5) * 2;
@@ -3599,34 +2792,6 @@ window.addEventListener('resize', function () { clearTimeout(rzT); rzT = setTime
 window.addEventListener('load', layout);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 if (window.ResizeObserver) { try { new ResizeObserver(function () { clearTimeout(rzT); rzT = setTimeout(layout, 60); }).observe($('main')); } catch (e) {} }
-
-/* =====================================================
-   Terminal del hero
-   ===================================================== */
-(function () {
-  var body = $('#termBody');
-  if (!body) return;
-  var lines = [
-    ['c', '$ wpscan --deep tu-sitio.com'],
-    ['i', 'Analizando 2.314 archivos…'],
-    ['e', '[!] uploads/2024/.cache.php → webshell'],
-    ['e', '[!] footer.php → iframe inyectado'],
-    ['e', '[!] admin desconocido: wp_support_9'],
-    ['w', '[~] aislando sitio · modo mantenimiento'],
-    ['o', '[✓] backdoors eliminados (3)'],
-    ['o', '[✓] núcleo y plugins restaurados'],
-    ['o', '[✓] sitio limpio · alerta de Google retirada']
-  ];
-  var ti = 0;
-  function step() {
-    if (ti >= lines.length) { setTimeout(function () { body.innerHTML = ''; ti = 0; step(); }, 3400); return; }
-    var l = lines[ti++], d = document.createElement('div');
-    d.className = 'tl ' + l[0]; d.textContent = l[1]; body.appendChild(d);
-    while (body.children.length > 8) body.removeChild(body.firstChild);
-    setTimeout(step, l[0] === 'c' ? 900 : l[0] === 'i' ? 750 : 640);
-  }
-  step();
-})();
 
 /* =====================================================
    Revelado, contadores y tarjetas con inclinación
@@ -4043,10 +3208,11 @@ function checkoutScreen(planId, preselectedSites) {
 function authScreen(planId, mode, preselectedSites) {
   var plan = PLAN_BY_ID[planId] || null, wrap = acEl('div', null), err = acEl('p', { class: 'err', role: 'alert' });
   var chosenSites = Number(preselectedSites) || (plan && plan.sites) || 1;
+  var isAgency = planId === 'agency' || planId === 'agency_annual';
   function draw() {
     wrap.innerHTML = '';
     wrap.appendChild(acEl('h3', { class: 'ad-t' }, mode === 'reg' ? 'Crea tu cuenta' : 'Ingresa a tu cuenta'));
-    wrap.appendChild(acEl('p', { class: 'ad-sub' }, plan ? 'Para el plan ' + plan.name + (planId === 'agency' ? ' (' + chosenSites + ' Sitios)' : '') + '. Con tu cuenta sigues el avance de tu servicio desde tu panel.' : 'Entra para elegir tu plan y ver tu panel.'));
+    wrap.appendChild(acEl('p', { class: 'ad-sub' }, plan ? 'Para el plan ' + plan.name + (isAgency ? ' (' + chosenSites + ' Sitios)' : '') + '. Con tu cuenta sigues el avance de tu servicio desde tu panel.' : 'Entra para elegir tu plan y ver tu panel.'));
     if (plan) wrap.appendChild(planSummary(plan));
     wrap.appendChild(acEl('div', { class: 'ad-tabs', role: 'tablist' },
       acEl('button', { type: 'button', role: 'tab', 'aria-selected': mode === 'reg', on: { click: function () { mode = 'reg'; draw(); } } }, 'Crear cuenta'),
@@ -4239,13 +3405,20 @@ function updateAgencyDisplay(sites) {
   }
 }
 
+function setPlanTab(tab) {
+  var isProtect = tab === 'protect';
+  var tRescue = $('#tabPlanRescue'), tProtect = $('#tabPlanProtect');
+  var pRescue = $('#plansPanelRescue'), pProtect = $('#plansPanelProtect');
+  if (tRescue) tRescue.setAttribute('aria-selected', isProtect ? 'false' : 'true');
+  if (tProtect) tProtect.setAttribute('aria-selected', isProtect ? 'true' : 'false');
+  if (pRescue) pRescue.hidden = isProtect;
+  if (pProtect) pProtect.hidden = !isProtect;
+}
+
 function setBillingCycle(annual) {
   isAnnualBilling = !!annual;
   var btnM = $('#btnBillMonthly');
   var btnA = $('#btnBillAnnual');
-  var grid = $('#plansGrid');
-  var cardRescate = $('#cardRescate');
-  var cardExpress = $('#cardExpress');
   var proPrice = $('#proPrice');
   var proSubtext = $('#proSubtext');
   var btnPro = $('#btnPro');
@@ -4257,18 +3430,6 @@ function setBillingCycle(annual) {
   if (btnM && btnA) {
     btnM.classList.toggle('active', !isAnnualBilling);
     btnA.classList.toggle('active', isAnnualBilling);
-  }
-
-  if (grid) {
-    grid.classList.toggle('annual-mode', isAnnualBilling);
-  }
-
-  // Rescate: oculto en anual (es servicio urgente puntual de 24-48h)
-  if (cardExpress) {
-    cardExpress.style.display = isAnnualBilling ? 'none' : 'flex';
-  }
-  if (cardRescate) {
-    cardRescate.style.display = isAnnualBilling ? 'none' : 'flex';
   }
 
   // Security PRO
@@ -4313,6 +3474,9 @@ function setBillingCycle(annual) {
 }
 
 document.addEventListener('click', function (e) {
+  var planTabBtn = e.target.closest('[data-plan-tab]');
+  if (planTabBtn) { e.preventDefault(); setPlanTab(planTabBtn.dataset.planTab); return; }
+
   var bMonthly = e.target.closest('#btnBillMonthly');
   if (bMonthly) { e.preventDefault(); setBillingCycle(false); return; }
   var bAnnual = e.target.closest('#btnBillAnnual');
@@ -4575,7 +3739,6 @@ if (contactDlg) {
 }
 
 // Botones directos para abrir contacto
-var navOpenMail = $('#navOpenMail');
 var navHelpBtn = $('#navHelpBtn');
 if (navHelpBtn) {
   navHelpBtn.addEventListener('click', function (e) {
@@ -4590,7 +3753,6 @@ if (drawerHelpGlobal) {
     openContactDialog({ asunto: 'Ayuda Urgente: Problema en mi WordPress' });
   });
 }
-if (navOpenMail) navOpenMail.addEventListener('click', function () { openContactDialog(); });
 var btnContactDirectMail = $('#btnContactDirectMail');
 if (btnContactDirectMail) btnContactDirectMail.addEventListener('click', function () { openContactDialog(); });
 
