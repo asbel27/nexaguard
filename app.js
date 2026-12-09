@@ -213,7 +213,7 @@ function createApp({ store, scanner, waf, sentinel, config }) {
     const p = PLANS[o.plan], info = orderInfo(o);
     const exp = getLicenseExpiration(o);
     const maxSites = o.maxSites || (p && p.sites) || 1;
-    const planDisplayName = (maxSites > 1 && p && p.id === 'agency') ? (p.name + ' (' + maxSites + ' Sitios)') : (p ? p.name : o.plan);
+    const planDisplayName = (maxSites > 1 && p && (p.id === 'agency' || p.id === 'agency_annual')) ? (p.name + ' (' + maxSites + ' Sitios)') : (p ? p.name : o.plan);
     const domains = Array.isArray(o.activatedDomains) ? o.activatedDomains : (o.activatedDomain ? [o.activatedDomain] : []);
     return {
       id: o.id, plan: o.plan, planName: planDisplayName, type: p ? p.type : 'subscription', status: o.status, stage: o.stage || 0, amount: o.amount, currency: p ? p.currency : 'USD', period: p ? p.period : 'al mes',
@@ -526,7 +526,7 @@ function createApp({ store, scanner, waf, sentinel, config }) {
     let createdOrder = null;
     if (plan) {
       const maxSites = Math.max(1, Math.min(100, Number(body.maxSites) || (PLANS[plan] ? PLANS[plan].sites : 1) || 1));
-      const o = { id: id('ord'), userId: u.id, plan, maxSites, status: 'pending_payment', stage: 0, amount: PLANS[plan].price, createdAt: T() };
+      const o = { id: id('ord'), userId: u.id, plan, maxSites, status: 'pending_payment', stage: 0, amount: getPlanPrice(plan, maxSites), createdAt: T() };
       db.orders.push(o);
       if (PLANS[plan].price === 0) {
         applyPayment(o, 0, PLANS[plan].currency, 'free', 'PROMO-FREE', 'sistema');
@@ -736,7 +736,7 @@ function createApp({ store, scanner, waf, sentinel, config }) {
     if (ordersOf(user.id).some(o => o.plan === plan && o.status === 'pending_payment')) return fail(res, 409, 'Ya tienes ese plan pendiente de pago.');
     if (ordersOf(user.id).filter(o => o.status === 'pending_payment').length >= 3) return fail(res, 409, 'Ya tienes varios pedidos pendientes de pago.');
     const maxSites = Math.max(1, Math.min(100, Number(body.maxSites) || (PLANS[plan] ? PLANS[plan].sites : 1) || 1));
-    const o = { id: id('ord'), userId: user.id, plan, maxSites, status: 'pending_payment', stage: 0, amount: PLANS[plan].price, createdAt: T() };
+    const o = { id: id('ord'), userId: user.id, plan, maxSites, status: 'pending_payment', stage: 0, amount: getPlanPrice(plan, maxSites), createdAt: T() };
     db.orders.push(o);
     if (PLANS[plan].price === 0) {
       applyPayment(o, 0, PLANS[plan].currency, 'free', 'PROMO-FREE', user.name);

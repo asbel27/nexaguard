@@ -762,9 +762,16 @@ function openCheckoutModal(planId, order, preselectedSites) {
   };
 
   var chosenSites = (order && order.maxSites) || Number(preselectedSites) || pl.sites || 1;
-  var isAgency = planId === 'agency';
+  var isAgency = planId === 'agency' || planId === 'agency_annual';
+  var isAnnual = planId === 'agency_annual' || planId === 'security_pro_annual' || planId === 'guardian_annual';
 
   function calcAgencyPrice(s) {
+    if (isAnnual) {
+      if (s <= 5) return 289;
+      if (s <= 10) return 490;
+      if (s <= 25) return 890;
+      return 1590;
+    }
     if (s <= 5) return 29.99;
     if (s <= 10) return 49.99;
     if (s <= 25) return 99.99;
