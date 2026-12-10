@@ -2387,10 +2387,18 @@ function curSec() {
 function makeScene() {
   var T = window.THREE;
   if (!T) return null;
-  var canvas = $('#gl'), renderer;
-  try {
-    renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  } catch (e) { return null; }
+  var canvas = $('#gl'), renderer = null;
+  if (!canvas) return null;
+  var attempts = [
+    { canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' },
+    { canvas: canvas, antialias: true, alpha: true },
+    { canvas: canvas, alpha: true }
+  ];
+  for (var a = 0; a < attempts.length; a++) {
+    try { renderer = new T.WebGLRenderer(attempts[a]); if (renderer) break; } catch (e) { renderer = null; }
+  }
+  if (!renderer) return null;
+  canvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); }, false);
   renderer.setClearColor(0x000000, 0);
 
   var scene = new T.Scene();
@@ -2705,9 +2713,133 @@ function makeScene() {
   return { render: render, resize: resize, boost: function (v) { boost = Math.max(boost, v); } };
 }
 
+function makeCanvas2DFallback() {
+  var canvas = $('#gl');
+  if (!canvas || !canvas.getContext) return null;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  var W = 1, H = 1, DPR = 1, boost = 0, spin = 0;
+  var stars = [];
+  for (var i = 0; i < 240; i++) {
+    stars.push({
+      x: (Math.random() - .5) * 2.2,
+      y: (Math.random() - .5) * 2.2,
+      z: 0.2 + Math.random() * 1.8,
+      r: 0.7 + Math.random() * 1.5,
+      a: 0.25 + Math.random() * 0.65
+    });
+  }
+  var pts = [
+    [0, -1.35], [1.05, -0.92], [1.05, 0.05], [0.65, 0.82], [0, 1.35],
+    [-0.65, 0.82], [-1.05, 0.05], [-1.05, -0.92]
+  ];
+  function proj(px, py, pz, ry, rx, sc, cx, cy) {
+    var x1 = px * Math.cos(ry) - pz * Math.sin(ry);
+    var z1 = px * Math.sin(ry) + pz * Math.cos(ry);
+    var y2 = py * Math.cos(rx) - z1 * Math.sin(rx);
+    var z2 = py * Math.sin(rx) + z1 * Math.cos(rx);
+    var k = 4.5 / (4.5 - z2 * 0.45);
+    return [cx + x1 * sc * k, cy + y2 * sc * k, z2];
+  }
+  function resize(w, h) {
+    DPR = Math.min(window.devicePixelRatio || 1, 1.75);
+    W = Math.max(1, w); H = Math.max(1, h);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function render(dt, s, vl, ms, vw, vh) {
+    ctx.clearRect(0, 0, W, H);
+    var t = performance.now() * .001;
+    var key = s ? s.obj : 'logo';
+    var starCol = key === 'virus' ? '255,69,96' : (key === 'shield' ? '61,232,164' : '125,157,255');
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i];
+      var ang = t * 0.03 + (vl || 0) * 0.0002;
+      var sx = st.x * Math.cos(ang) - st.z * Math.sin(ang) * 0.15;
+      var px = W * 0.5 + (sx / st.z) * W * 0.48 - ms.x * 16 / st.z;
+      var py = H * 0.5 + (st.y / st.z) * H * 0.48 - ms.y * 12 / st.z;
+      if (px < -10 || px > W + 10 || py < -10 || py > H + 10) continue;
+      ctx.fillStyle = 'rgba(' + starCol + ',' + (st.a * (0.65 + 0.35 * Math.sin(t * 2 + i))).toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.arc(px, py, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (key !== 'logo' && key !== 'shield') return;
+    var mobile = vw < 820;
+    var cx = mobile ? W * 0.5 : W * (key === 'shield' ? 0.24 : 0.72);
+    var cy = mobile ? H * 0.24 : H * 0.44;
+    var sc = Math.min(W, H) * (mobile ? 0.12 : 0.155);
+    spin += dt * boost * 4;
+    boost *= Math.max(0, 1 - dt * 1.4);
+    var ry = Math.sin(t * .6) * .45 + ms.x * .35 + spin;
+    var rx = Math.sin(t * .4) * .15 + ms.y * .2;
+    var edgeCol = key === 'shield' ? '#3de8a4' : '#ffcf33';
+    var fillCol = key === 'shield' ? 'rgba(13,44,40,0.82)' : 'rgba(12,23,61,0.86)';
+
+    ctx.save();
+    [ [1.95, 0.72, 0.35, 'rgba(255,207,51,0.55)'], [2.3, 0.58, -0.45, 'rgba(125,157,255,0.45)'] ].forEach(function (r, idx) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(r[2] + (idx === 0 ? t * 0.25 : -t * 0.18));
+      ctx.strokeStyle = key === 'shield' && idx === 0 ? 'rgba(61,232,164,0.55)' : r[3];
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, sc * r[0], sc * r[0] * r[1], 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    });
+    var front = pts.map(function (p) { return proj(p[0], p[1], 0.14, ry, rx, sc, cx, cy); });
+    var back = pts.map(function (p) { return proj(p[0], p[1], -0.14, ry, rx, sc, cx, cy); });
+    ctx.strokeStyle = edgeCol;
+    ctx.lineWidth = 1.2;
+    for (var j = 0; j < pts.length; j++) {
+      ctx.beginPath();
+      ctx.moveTo(back[j][0], back[j][1]);
+      ctx.lineTo(front[j][0], front[j][1]);
+      ctx.stroke();
+    }
+    ctx.fillStyle = fillCol;
+    ctx.strokeStyle = edgeCol;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    front.forEach(function (p, k) { if (k === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    if (key === 'logo') {
+      var nPts = [[-0.48, 0.48], [-0.48, -0.48], [0.48, 0.48], [0.48, -0.48]].map(function (p) {
+        return proj(p[0], p[1], 0.2, ry, rx, sc, cx, cy);
+      });
+      ctx.strokeStyle = '#dbe7ff';
+      ctx.lineWidth = Math.max(2.5, sc * 0.085);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(nPts[0][0], nPts[0][1]);
+      ctx.lineTo(nPts[1][0], nPts[1][1]);
+      ctx.lineTo(nPts[2][0], nPts[2][1]);
+      ctx.lineTo(nPts[3][0], nPts[3][1]);
+      ctx.stroke();
+      nPts.forEach(function (p, idx) {
+        var rPulse = Math.max(4, sc * 0.09) * (1 + Math.sin(t * 3.5 + idx * 1.5) * 0.12);
+        ctx.fillStyle = '#ffcf33';
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], rPulse, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+    ctx.restore();
+  }
+  return { render: render, resize: resize, boost: function (v) { boost = Math.max(boost, v); } };
+}
+
 var scene = null;
 try { scene = makeScene(); } catch (e) { scene = null; }
-if (!scene) { var cv = $('#gl'); if (cv) cv.style.display = 'none'; }
+if (!scene) {
+  try { scene = makeCanvas2DFallback(); } catch (e2) { scene = null; }
+  if (!scene) { var cv = $('#gl'); if (cv) cv.style.display = 'none'; }
+}
 
 /* =====================================================
    Bucle principal (scroll + render)
