@@ -754,6 +754,7 @@ class NexaGuard_Cleaner {
         $settings = wp_parse_args(get_option('nexaguard_settings', array()), array());
         $settings['disallow_file_edit'] = true;
         update_option('nexaguard_settings', $settings);
+        $this->remove_threat_from_report(md5('wp_config_file_edit_enabled'));
 
         return array(
             'success' => true,

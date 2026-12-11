@@ -2,7 +2,7 @@
   "nexaguard-security.php": "386ddf648fb97eea92fb949d77470475cdee3dcf35c46702eeac7bc83f936ff9",
   "inc/firewall.php": "e78c1c6cdb3c992d6b31bc3fb2d6cb787eea1c0306b0d5d7187b9cd04b3bdef1",
   "inc/scanner.php": "a3d6911a7628c79d358d8bc3dfb0ccd96d114ff9f115bf37b53c21b0fff4d9ca",
-  "inc/cleaner.php": "932972104a41c1c3c635113faf8c73e8ecf6da15889087682adea3ad24816d6f",
+  "inc/cleaner.php": "ad8640d59f79e392b9e3a9e8b1eb868008552ad779ac43b48d42d593be7f0444",
   "inc/view-scanner.php": "233cdc99c9e64d27e81543df776893cd0e5a56c640af52813dedac17a5e522d6",
   "inc/view-modals.php": "fe30eba1eeaa8f2ec9e7ed372593dcb568d35ccaa09446fb62bf8db36d29ae5e"
 }
