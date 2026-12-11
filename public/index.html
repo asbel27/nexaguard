@@ -1723,44 +1723,6 @@ a[data-go],a[data-act]{cursor:pointer}
         <li class="st-item"><span class="st-n">4</span><div><h3>Blindaje y garantía</h3><div class="st-d"><div><p>Cerramos la vulnerabilidad, activamos firewall y 2FA, pedimos la revisión a Google y monitoreamos 30 días.</p><span class="st-time">Garantía de 30 días</span></div></div></div></li>
       </ol>
     </div>
-    <div class="st-right" aria-hidden="true">
-      <div class="hud">
-        <div class="hud-h"><i></i><i></i><i></i><span id="hudTitle">triage.log</span></div>
-        <div class="hud-b">
-          <div class="hp on">
-            <div class="ln k-m" style="--i:0">$ triage --profundo tu-sitio.com</div>
-            <div class="ln k-e" style="--i:1">! núcleo: 3 archivos alterados</div>
-            <div class="ln k-e" style="--i:2">! uploads/2024/.cache.php → webshell</div>
-            <div class="ln k-e" style="--i:3">! footer.php → iframe inyectado</div>
-            <div class="ln k-e" style="--i:4">! usuario desconocido: wp_support_9</div>
-            <div class="ln k-o" style="--i:5">✓ vector de entrada: plugin sin actualizar</div>
-          </div>
-          <div class="hp">
-            <div class="ln k-m" style="--i:0">$ respaldo --forense</div>
-            <div class="ln" style="--i:1">Archivos<div class="bar" style="--w:100%"><i></i></div></div>
-            <div class="ln" style="--i:2">Base de datos<div class="bar" style="--w:100%"><i></i></div></div>
-            <div class="ln k-o" style="--i:3">✓ Copia guardada fuera del servidor</div>
-            <div class="ln k-w" style="--i:4">~ Modo mantenimiento activo</div>
-          </div>
-          <div class="hp">
-            <div class="ln df-r" style="--i:0">- eval(base64_decode('QkFDS0RPT1I='));</div>
-            <div class="ln df-r" style="--i:1">- &lt;iframe src="//spam.invalid" hidden&gt;</div>
-            <div class="ln df-r" style="--i:2">- usuario wp_support_9</div>
-            <div class="ln df-a" style="--i:3">+ núcleo restaurado desde wordpress.org</div>
-            <div class="ln df-a" style="--i:4">+ plugins reinstalados (repositorio oficial)</div>
-            <div class="ln k-o" style="--i:5">✓ 0 amenazas encontradas</div>
-          </div>
-          <div class="hp">
-            <div class="ln k-o" style="--i:0">✓ Firewall (WAF) activo</div>
-            <div class="ln k-o" style="--i:1">✓ 2FA para administradores</div>
-            <div class="ln k-o" style="--i:2">✓ Permisos y wp-config endurecidos</div>
-            <div class="ln k-o" style="--i:3">✓ Backups diarios fuera del servidor</div>
-            <div class="ln k-o" style="--i:4">✓ Revisión enviada a Google</div>
-            <div class="ln k-o" style="--i:5">✓ Monitoreo activo por 30 días</div>
-          </div>
-        </div>
-      </div>
-    </div>
     <div class="st-bar" aria-hidden="true"><i id="stBar"></i></div>
   </div>
 </section>
@@ -3026,7 +2988,7 @@ function frame(now) {
       stIdx = idx;
       stItems.forEach(function (li, n) { li.classList.toggle('on', n === idx); li.classList.toggle('done', n < idx); });
       hps.forEach(function (h, n) { h.classList.toggle('on', n === idx); });
-      hudTitle.textContent = HUD[idx];
+      if (hudTitle) hudTitle.textContent = HUD[idx];
     }
     if (Math.abs(sp - lastStP) > .0005) { lastStP = sp; stBar.style.transform = 'scaleX(' + sp.toFixed(3) + ')'; }
   }
