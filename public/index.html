@@ -422,6 +422,8 @@ a[data-go],a[data-act]{cursor:pointer}
 .plan.feat .price-subtext { color: #0b1030; }
 #planes .wrap{max-width:1180px;width:94%}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--line);gap:1px;align-items:stretch}
+#plansGrid{grid-template-columns:repeat(2,1fr)}
+@media (max-width: 900px){#plansGrid{grid-template-columns:1fr}}
 .plan{padding:28px 22px 24px;display:flex;flex-direction:column;gap:12px;background:#0b1235;height:100%}
 .agency-banner{margin-top:20px;border:1px solid var(--line2);border-top:3px solid var(--yellow);border-radius:12px;background:#0b1235;padding:24px 26px;display:grid;grid-template-columns:1.25fr 1.2fr auto;gap:24px;align-items:center}
 .agency-banner-head{display:flex;flex-direction:column;gap:8px}
@@ -1938,24 +1940,6 @@ a[data-go],a[data-act]{cursor:pointer}
       </div>
 
       <div class="plans" id="plansGrid">
-        <article class="plan" id="cardFree">
-          <span class="tag-sub" style="color:var(--green);background:rgba(61,232,164,.08);border-color:rgba(61,232,164,.28)">Edición Comunitaria</span>
-          <h3>Plan Gratuito</h3>
-          <p class="d">Diagnóstico forense y escáner de seguridad esencial para tu WordPress.</p>
-          <div class="price">$0<small>gratis para siempre</small></div>
-          <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>Plugin Oficial NexaGuard Security (.zip)</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Escáner de Malware &amp; Backdoors local</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Auditoría forense remota en 15 segundos</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Firewall WAF básico anti-inyecciones</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Sin tarjeta de crédito requerida</li>
-          </ul>
-          <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto">
-            <a class="btn btn-y" href="/downloads/nexaguard-malware-scanner.zip" download style="text-decoration:none;text-align:center"><svg class="ic"><use href="#i-shield"/></svg>Descargar Plugin (.zip)</a>
-            <a class="btn btn-o" href="#contacto" data-plan="Plan Gratuito" data-pid="free" style="font-size:0.84rem;padding:8px 10px;text-align:center">Crear Cuenta Gratis ($0)</a>
-          </div>
-        </article>
-
         <article class="plan feat" id="cardSecurityPro">
           <span class="tag" id="proTag">Recomendado · 1 Sitio</span>
           <h3 id="proTitle">Plan NexaGuard Security Pro</h3>
@@ -2018,6 +2002,27 @@ a[data-go],a[data-act]{cursor:pointer}
         </div>
       </article>
     </div>
+
+    <!-- Plan Gratuito del Plugin: siempre visible por defecto debajo de los tabs -->
+    <article class="agency-banner" id="cardFree" style="border-top-color:var(--green)">
+      <div class="agency-banner-head">
+        <span class="tag-sub" style="color:var(--green);background:rgba(61,232,164,.08);border-color:rgba(61,232,164,.28)">Edición Comunitaria · Plugin Free 100%</span>
+        <h3>Plan Gratuito</h3>
+        <p class="d">Diagnóstico forense y escáner de seguridad esencial para tu WordPress, sin tarjeta de crédito.</p>
+      </div>
+      <ul>
+        <li><svg class="ic"><use href="#i-check"/></svg>Plugin Oficial NexaGuard Security (.zip)</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Escáner de Malware &amp; Backdoors local</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Auditoría forense remota en 15 segundos</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Firewall WAF básico anti-inyecciones</li>
+      </ul>
+      <div class="agency-banner-cta">
+        <div class="price">$0<small>gratis para siempre</small></div>
+        <a class="btn btn-y" href="/downloads/nexaguard-malware-scanner.zip" download style="width:100%;text-align:center"><svg class="ic"><use href="#i-shield"/></svg>Descargar Plugin (.zip)</a>
+        <a class="btn btn-o" href="#contacto" data-plan="Plan Gratuito" data-pid="free" style="width:100%;text-align:center;font-size:0.84rem;padding:8px 10px">Crear Cuenta Gratis ($0)</a>
+      </div>
+    </article>
+
     <ol class="after-plan" aria-label="Qué pasa después de elegir tu plan">
       <li><b>Crea tu cuenta</b><span>Elige tu plan y regístrate en un minuto, sin salir de esta página.</span></li>
       <li><b>Paga y activamos tu panel</b><span>Te indicamos cómo pagar. Al registrar tu pago, tu plan queda activo.</span></li>
