@@ -1875,20 +1875,20 @@ a[data-go],a[data-act]{cursor:pointer}
     <!-- Panel 1: Servicios de Rescate / Reparación (Pago único) -->
     <div class="plan-panel" id="plansPanelRescue" role="tabpanel" aria-labelledby="tabPlanRescue">
       <div class="plans">
-        <article class="plan" id="cardExpress">
-          <span class="tag-sub">Servicio Urgente · Errores Web</span>
-          <h3>Reparación Express</h3>
-          <p class="d">Para webs con pantalla blanca, error 500, plugins rotos o fallos en WooCommerce.</p>
-          <div class="price">$49<small>pago único</small></div>
+        <article class="plan" id="cardSecurityPro">
+          <span class="tag-sub" id="proTag">Plugin PRO · 1 Sitio</span>
+          <h3 id="proTitle">Plan NexaGuard Security Pro</h3>
+          <p class="d" id="proDesc">Licencia oficial para tu WordPress con Vigilancia 24H activa.</p>
+          <div class="price" id="proPrice">$9.99<small>al mes</small></div>
+          <span class="price-subtext" id="proSubtext" style="display:none;color:var(--yellow);font-weight:800"></span>
           <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>Diagnóstico y análisis forense de logs en vivo</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Arreglo de pantalla blanca (WSoD) y error 500</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Resolución de conflictos en plugins y temas</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Respaldo preventivo completo de seguridad</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>30 días de garantía total sobre la reparación</li>
-            <li><svg class="ic"><use href="#i-check"/></svg><strong>Opción de añadir mantenimiento preventivo continuo ($39/mes)</strong></li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Licencia Oficial NexaGuard PRO</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas activo</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Erradicación de malware con 1 clic</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Radar en la nube contra amenazas</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Actualizaciones continuas de firmas</li>
           </ul>
-          <a class="btn btn-o" href="#contacto" id="btnExpress" data-plan="Reparación Express" data-pid="reparacion_express">Elegir Reparación Express</a>
+          <a class="btn btn-o" href="#contacto" id="btnPro" data-plan="Plan NexaGuard Security Pro" data-pid="security_pro">Elegir Security Pro</a>
         </article>
 
         <article class="plan feat" id="cardBlindaje">
@@ -1907,19 +1907,20 @@ a[data-go],a[data-act]{cursor:pointer}
           <a class="btn" href="#contacto" id="btnBlindaje" data-plan="Rescate + Blindaje" data-pid="blindaje">Elegir Rescate + Blindaje</a>
         </article>
 
-        <article class="plan" id="cardRescate">
-          <span class="tag-sub">Servicio Urgente · Desinfección</span>
-          <h3>Rescate de Malware</h3>
-          <p class="d">Para sitios hackeados, con redirecciones o virus que necesitan limpieza forense.</p>
-          <div class="price">$89<small>pago único</small></div>
+        <article class="plan" id="cardExpress">
+          <span class="tag-sub">Servicio Urgente · Errores Web</span>
+          <h3>Reparación Express</h3>
+          <p class="d">Para webs con pantalla blanca, error 500, plugins rotos o fallos en WooCommerce.</p>
+          <div class="price">$49<small>pago único</small></div>
           <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>Limpieza forense de archivos y DB</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Plugin NexaGuard Security incluido</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Reparación de errores del sitio</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Informe forense de intrusiones</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>3 análisis del escáner por mes</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Diagnóstico y análisis forense de logs en vivo</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Arreglo de pantalla blanca (WSoD) y error 500</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Resolución de conflictos en plugins y temas</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Respaldo preventivo completo de seguridad</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>30 días de garantía total sobre la reparación</li>
+            <li><svg class="ic"><use href="#i-check"/></svg><strong>Opción de añadir mantenimiento preventivo continuo ($39/mes)</strong></li>
           </ul>
-          <a class="btn btn-o" href="#contacto" id="btnRescate" data-plan="Rescate" data-pid="rescate">Elegir Rescate</a>
+          <a class="btn btn-o" href="#contacto" id="btnExpress" data-plan="Reparación Express" data-pid="reparacion_express">Elegir Reparación Express</a>
         </article>
       </div>
     </div>
@@ -1940,28 +1941,27 @@ a[data-go],a[data-act]{cursor:pointer}
       </div>
 
       <div class="plans" id="plansGrid">
-        <article class="plan feat" id="cardSecurityPro">
-          <span class="tag" id="proTag">Recomendado · 1 Sitio</span>
-          <h3 id="proTitle">Plan NexaGuard Security Pro</h3>
-          <p class="d" id="proDesc">Licencia oficial para tu WordPress con Vigilancia 24H activa.</p>
-          <div class="price" id="proPrice">$9.99<small>al mes</small></div>
-          <span class="price-subtext" id="proSubtext" style="display:none;color:#0b1030;font-weight:800"></span>
+        <article class="plan" id="cardRescate">
+          <span class="tag-sub">Servicio Urgente · Desinfección</span>
+          <h3>Rescate de Malware</h3>
+          <p class="d">Para sitios hackeados, con redirecciones o virus que necesitan limpieza forense.</p>
+          <div class="price">$89<small>pago único</small></div>
           <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>Licencia Oficial NexaGuard PRO</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas activo</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Erradicación de malware con 1 clic</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Radar en la nube contra amenazas</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Actualizaciones continuas de firmas</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Limpieza forense de archivos y DB</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Plugin NexaGuard Security incluido</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Reparación de errores del sitio</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Informe forense de intrusiones</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>3 análisis del escáner por mes</li>
           </ul>
-          <a class="btn" href="#contacto" id="btnPro" data-plan="Plan NexaGuard Security Pro" data-pid="security_pro">Elegir Security Pro</a>
+          <a class="btn btn-o" href="#contacto" id="btnRescate" data-plan="Rescate" data-pid="rescate">Elegir Rescate</a>
         </article>
 
-        <article class="plan" id="cardGuardian">
-          <span class="tag-sub" id="guardianTag">Mantenimiento & Vigilancia 24/7</span>
+        <article class="plan feat" id="cardGuardian">
+          <span class="tag" id="guardianTag">Mantenimiento & Vigilancia 24/7</span>
           <h3 id="guardianTitle">Guardián · Mantenimiento</h3>
           <p class="d" id="guardianDesc">Mantenimiento preventivo continuo, copias de seguridad externas y soporte técnico.</p>
           <div class="price" id="guardianPrice">$39<small>al mes</small></div>
-          <span class="price-subtext" id="guardianSubtext" style="display:none"></span>
+          <span class="price-subtext" id="guardianSubtext" style="display:none;color:#0b1030;font-weight:800"></span>
           <ul>
             <li><svg class="ic"><use href="#i-check"/></svg>Licencia NexaGuard PRO activa</li>
             <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas continuo</li>
@@ -1969,7 +1969,7 @@ a[data-go],a[data-act]{cursor:pointer}
             <li><svg class="ic"><use href="#i-check"/></svg>Backups diarios fuera del servidor</li>
             <li><svg class="ic"><use href="#i-check"/></svg>Limpiezas y soporte prioritario incluidos</li>
           </ul>
-          <a class="btn btn-o" href="#contacto" id="btnGuardian" data-plan="Guardián" data-pid="guardian">Elegir Guardián</a>
+          <a class="btn" href="#contacto" id="btnGuardian" data-plan="Guardián" data-pid="guardian">Elegir Guardián</a>
         </article>
       </div>
 
