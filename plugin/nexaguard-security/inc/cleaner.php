@@ -757,7 +757,7 @@ class NexaGuard_Cleaner {
 
         return array(
             'success' => true,
-            'message' => 'Preferencia de blindaje guardada: Para deshabilitar la edición de temas en todo el sitio, WordPress recomienda añadir define("DISALLOW_FILE_EDIT", true); directamente en wp-config.php.'
+            'message' => 'Editor de temas y plugins bloqueado en el panel de WordPress (Hardening activo).'
         );
     }
 

@@ -912,8 +912,12 @@ class NexaGuard_Scanner {
             ), 'core');
         }
 
-        // Comprobar si DISALLOW_FILE_EDIT está ausente o en false
-        if (!preg_match('/define\s*\(\s*[\'"]DISALLOW_FILE_EDIT[\'"]\s*,\s*true\s*\)/i', $content)) {
+        // Comprobar si DISALLOW_FILE_EDIT está ausente o en false (en wp-config.php o blindaje en tiempo de ejecución)
+        $ng_settings = get_option('nexaguard_settings', array());
+        $file_edit_disabled = (defined('DISALLOW_FILE_EDIT') && DISALLOW_FILE_EDIT)
+            || !empty($ng_settings['disallow_file_edit'])
+            || preg_match('/define\s*\(\s*[\'"]DISALLOW_FILE_EDIT[\'"]\s*,\s*true\s*\)/i', $content);
+        if (!$file_edit_disabled) {
             $this->add_threat(array(
                 'id'          => md5('wp_config_file_edit_enabled'),
                 'category'    => 'hardening_file_edit',

@@ -54,8 +54,10 @@ class NexaGuard_Firewall {
         // 1. REGLAS BÁSICAS ESENCIALES (Siempre activas para proteger la instalación)
         // =========================================================================
 
-        // 1.1 Bloqueo de edición de temas y plugins desde el panel de WordPress (Hardening)
-        // NOTA: No definimos DISALLOW_FILE_EDIT globalmente para no interferir con otros plugins o configuraciones del sitio.
+        // 1.1 Bloqueo de edición de temas y plugins desde el panel de WordPress (Hardening en runtime vía capacidades)
+        if (!empty($settings['disallow_file_edit'])) {
+            add_filter('map_meta_cap', array(__CLASS__, 'block_file_editor_caps'), 10, 2);
+        }
 
         // 1.2 Bloqueo de Enumeración de Usuarios (Anti-Reconnaissance en REST API y autor)
         if (!empty($settings['block_user_enumeration'])) {
@@ -150,6 +152,16 @@ class NexaGuard_Firewall {
             add_filter('login_headertitle', array(__CLASS__, 'custom_login_header_text'));
             add_filter('login_message', array(__CLASS__, 'custom_login_message'));
         }
+    }
+
+    /**
+     * Bloqueo de capacidades del editor de temas y plugins en el escritorio de WordPress
+     */
+    public static function block_file_editor_caps($caps, $cap) {
+        if (in_array($cap, array('edit_themes', 'edit_plugins', 'edit_files'), true)) {
+            return array('do_not_allow');
+        }
+        return $caps;
     }
 
     /**
