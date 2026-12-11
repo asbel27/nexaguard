@@ -1545,9 +1545,7 @@ a[data-go],a[data-act]{cursor:pointer}
     <a href="#plugin">Plugin WordPress</a>
     <a href="#planes">Precios</a>
   </nav>
-  <div class="health" aria-hidden="true"><span>Salud del sitio</span><div class="hbar"><i id="hFill"></i></div><b id="hPct">8%</b></div>
   <div class="nav-r">
-    <button type="button" class="btn btn-o sm" id="navOpenMail" title="Escríbenos directamente" aria-label="Enviar correo"><svg class="ic" style="width:14px;height:14px;margin-right:4px;vertical-align:-2px"><use href="#i-mail"/></svg><span class="nav-btn-txt">Enviar correo</span></button>
     <button type="button" class="btn btn-o sm" id="navPanel">Ingresar</button>
     <button type="button" class="btn btn-y sm" id="navHelpBtn" aria-label="Pedir ayuda inmediata">Pedir ayuda</button>
     <button type="button" class="btn btn-o sm nav-burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false" title="Menú">
@@ -2879,8 +2877,8 @@ function frame(now) {
   if (pct !== lastPct) {
     lastPct = pct;
     var col = 'hsl(' + Math.round(gp * 128) + ' 90% 58%)';
-    hFill.style.width = pct + '%'; hFill.style.background = col;
-    hPct.textContent = pct + '%';
+    if (hFill) { hFill.style.width = pct + '%'; hFill.style.background = col; }
+    if (hPct) hPct.textContent = pct + '%';
     nav.style.setProperty('--prog', gp.toFixed(3));
     nav.style.setProperty('--pcol', col);
   }
