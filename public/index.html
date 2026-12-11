@@ -424,8 +424,6 @@ a[data-go],a[data-act]{cursor:pointer}
 .plan.feat .price-subtext { color: #0b1030; }
 #planes .wrap{max-width:1180px;width:94%}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--line);gap:1px;align-items:stretch}
-#plansGrid{grid-template-columns:repeat(2,1fr)}
-@media (max-width: 900px){#plansGrid{grid-template-columns:1fr}}
 .plan{padding:28px 22px 24px;display:flex;flex-direction:column;gap:12px;background:#0b1235;height:100%}
 .agency-banner{margin-top:20px;border:1px solid var(--line2);border-top:3px solid var(--yellow);border-radius:12px;background:#0b1235;padding:24px 26px;display:grid;grid-template-columns:1.25fr 1.2fr auto;gap:24px;align-items:center}
 .agency-banner-head{display:flex;flex-direction:column;gap:8px}
@@ -1862,148 +1860,96 @@ a[data-go],a[data-act]{cursor:pointer}
       <h2 id="t-plan">Precios claros, sin letra chica</h2>
       <p class="lead">Elige un punto de partida. El diagnóstico es gratis y la cotización final se confirma antes de tocar nada.</p>
     </div>
-    <!-- Selector de intención: Rescate vs Protección -->
-    <div class="plan-intent-tabs">
-      <div class="plan-intent-box" role="tablist" aria-label="Tipo de solución">
-        <button type="button" class="plan-intent-btn" role="tab" id="tabPlanRescue" data-plan-tab="rescue" aria-selected="true" aria-controls="plansPanelRescue">
-          <svg class="ic"><use href="#i-wrench"/></svg><span>Mi web está hackeada o con error</span>
+    <!-- Switcher Facturación Mensual / Anual -->
+    <div class="billing-switcher-container" id="billingSwitcherWrap">
+      <div class="billing-switcher-box">
+        <button type="button" class="billing-toggle-btn active" id="btnBillMonthly">
+          <span>Facturación Mensual</span>
         </button>
-        <button type="button" class="plan-intent-btn" role="tab" id="tabPlanProtect" data-plan-tab="protect" aria-selected="false" aria-controls="plansPanelProtect">
-          <svg class="ic"><use href="#i-shield-check"/></svg><span>Proteger mi web o varias webs</span>
+        <button type="button" class="billing-toggle-btn" id="btnBillAnnual">
+          <span>Facturación Anual</span>
+          <span class="billing-save-badge">Ahorra hasta 25% · 2 Meses Gratis</span>
         </button>
       </div>
     </div>
 
-    <!-- Panel 1: Servicios de Rescate / Reparación (Pago único) -->
-    <div class="plan-panel" id="plansPanelRescue" role="tabpanel" aria-labelledby="tabPlanRescue">
-      <div class="plans">
-        <article class="plan" id="cardSecurityPro">
-          <span class="tag-sub" id="proTag">Plugin PRO · 1 Sitio</span>
-          <h3 id="proTitle">Plan NexaGuard Security Pro</h3>
-          <p class="d" id="proDesc">Licencia oficial para tu WordPress con Vigilancia 24H activa.</p>
-          <div class="price" id="proPrice">$9.99<small>al mes</small></div>
-          <span class="price-subtext" id="proSubtext" style="display:none;color:var(--yellow);font-weight:800"></span>
-          <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>Licencia Oficial NexaGuard PRO</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas activo</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Erradicación de malware con 1 clic</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Radar en la nube contra amenazas</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Actualizaciones continuas de firmas</li>
-          </ul>
-          <a class="btn btn-o" href="#contacto" id="btnPro" data-plan="Plan NexaGuard Security Pro" data-pid="security_pro">Elegir Security Pro</a>
-        </article>
-
-        <article class="plan feat" id="cardBlindaje">
-          <span class="tag">El más elegido</span>
-          <h3>Rescate + Blindaje</h3>
-          <p class="d">Limpiamos y protegemos para que no se repita.</p>
-          <div class="price">$189<small>pago único</small></div>
-          <span class="price-subtext" style="color:#0b1030;font-weight:800">Incluye 1 Año Completo de Licencia PRO</span>
-          <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>Todo lo del plan Rescate</li>
-            <li><svg class="ic"><use href="#i-check"/></svg><strong>1 Año Completo de Licencia PRO</strong></li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Firewall (WAF) y 2FA configurados</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>wp-config y permisos endurecidos</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Revisión de Google y 30 días de garantía</li>
-          </ul>
-          <a class="btn" href="#contacto" id="btnBlindaje" data-plan="Rescate + Blindaje" data-pid="blindaje">Elegir Rescate + Blindaje</a>
-        </article>
-
-        <article class="plan" id="cardExpress">
-          <span class="tag-sub">Servicio Urgente · Errores Web</span>
-          <h3>Reparación Express</h3>
-          <p class="d">Para webs con pantalla blanca, error 500, plugins rotos o fallos en WooCommerce.</p>
-          <div class="price">$49<small>pago único</small></div>
-          <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>Diagnóstico y análisis forense de logs en vivo</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Arreglo de pantalla blanca (WSoD) y error 500</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Resolución de conflictos en plugins y temas</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Respaldo preventivo completo de seguridad</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>30 días de garantía total sobre la reparación</li>
-            <li><svg class="ic"><use href="#i-check"/></svg><strong>Opción de añadir mantenimiento preventivo continuo ($39/mes)</strong></li>
-          </ul>
-          <a class="btn btn-o" href="#contacto" id="btnExpress" data-plan="Reparación Express" data-pid="reparacion_express">Elegir Reparación Express</a>
-        </article>
-      </div>
-    </div>
-
-    <!-- Panel 2: Plugin & Protección Continua (Mensual / Anual) -->
-    <div class="plan-panel" id="plansPanelProtect" role="tabpanel" aria-labelledby="tabPlanProtect" hidden>
-      <!-- Switcher Facturación Mensual / Anual -->
-      <div class="billing-switcher-container" id="billingSwitcherWrap">
-        <div class="billing-switcher-box">
-          <button type="button" class="billing-toggle-btn active" id="btnBillMonthly">
-            <span>Facturación Mensual</span>
-          </button>
-          <button type="button" class="billing-toggle-btn" id="btnBillAnnual">
-            <span>Facturación Anual</span>
-            <span class="billing-save-badge">Ahorra hasta 25% · 2 Meses Gratis</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="plans" id="plansGrid">
-        <article class="plan" id="cardRescate">
-          <span class="tag-sub">Servicio Urgente · Desinfección</span>
-          <h3>Rescate de Malware</h3>
-          <p class="d">Para sitios hackeados, con redirecciones o virus que necesitan limpieza forense.</p>
-          <div class="price">$89<small>pago único</small></div>
-          <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>Limpieza forense de archivos y DB</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Plugin NexaGuard Security incluido</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Reparación de errores del sitio</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Informe forense de intrusiones</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>3 análisis del escáner por mes</li>
-          </ul>
-          <a class="btn btn-o" href="#contacto" id="btnRescate" data-plan="Rescate" data-pid="rescate">Elegir Rescate</a>
-        </article>
-
-        <article class="plan feat" id="cardGuardian">
-          <span class="tag" id="guardianTag">Mantenimiento & Vigilancia 24/7</span>
-          <h3 id="guardianTitle">Guardián · Mantenimiento</h3>
-          <p class="d" id="guardianDesc">Mantenimiento preventivo continuo, copias de seguridad externas y soporte técnico.</p>
-          <div class="price" id="guardianPrice">$39<small>al mes</small></div>
-          <span class="price-subtext" id="guardianSubtext" style="display:none;color:#0b1030;font-weight:800"></span>
-          <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>Licencia NexaGuard PRO activa</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas continuo</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Monitoreo diario con alertas automáticas</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Backups diarios fuera del servidor</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Limpiezas y soporte prioritario incluidos</li>
-          </ul>
-          <a class="btn" href="#contacto" id="btnGuardian" data-plan="Guardián" data-pid="guardian">Elegir Guardián</a>
-        </article>
-      </div>
-
-      <!-- Banner horizontal dedicado para Agencias / Freelancers -->
-      <article class="agency-banner" id="planAgencyCard">
-        <div class="agency-banner-head">
-          <span class="tag-sub">Multidominio · Agencias y Freelancers</span>
-          <h3 id="agencyTitle">Plan Agencia / Freelancer</h3>
-          <p class="d">1 sola clave maestra para centralizar y proteger los sitios de tus clientes.</p>
-          <div style="margin-top:4px;background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:8px;padding:8px">
-            <span style="display:block;font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:6px">Selecciona sitios a proteger:</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap" id="agencyPillsHome">
-              <button type="button" class="btn btn-y sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem;font-weight:700" data-sites="5">5 Webs</button>
-              <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem" data-sites="10">10 Webs</button>
-              <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem" data-sites="25">25 Webs</button>
-            </div>
-          </div>
-        </div>
+    <div class="plans" id="plansGrid">
+      <article class="plan" id="cardSecurityPro">
+        <span class="tag-sub" id="proTag">Plugin PRO · Vigilancia 24/7</span>
+        <h3 id="proTitle">Plan NexaGuard Security Pro</h3>
+        <p class="d" id="proDesc">Licencia oficial para tu WordPress con monitoreo continuo y alertas automáticas.</p>
+        <div class="price" id="proPrice">$9.99<small>al mes</small></div>
+        <span class="price-subtext" id="proSubtext" style="display:none;color:var(--yellow);font-weight:800"></span>
         <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg><strong id="agencySitesText" style="color:#fff">Hasta 5 sitios simultáneos ($5.99/web)</strong></li>
-          <li><svg class="ic"><use href="#i-check"/></svg>1 Sola Clave Maestra Multisitio</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Vigilancia 24H y Erradicación en cada web</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Liberación de dominios desde tu panel</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Soporte prioritario para agencias</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Licencia Oficial NexaGuard PRO</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas continuo</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Monitoreo diario con alertas automáticas</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Erradicación de malware con 1 clic</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Radar en la nube y firmas actualizadas</li>
         </ul>
-        <div class="agency-banner-cta">
-          <div class="price" id="agencyPriceTag">$29.99<small>al mes</small></div>
-          <span class="price-subtext" id="agencySubtext" style="display:none"></span>
-          <a class="btn btn-y" href="#contacto" id="btnAgencyHome" data-plan="Plan Agencia / Freelancer" data-pid="agency" data-sites="5" style="width:100%;text-align:center">Elegir Plan Agencia</a>
-        </div>
+        <a class="btn btn-o" href="#contacto" id="btnPro" data-plan="Plan NexaGuard Security Pro" data-pid="security_pro">Elegir Security Pro</a>
+      </article>
+
+      <article class="plan" id="cardExpress">
+        <span class="tag-sub">Servicio Urgente · Errores Web</span>
+        <h3>Reparación Express</h3>
+        <p class="d">Para webs con pantalla blanca, error 500, plugins rotos o fallos en WooCommerce.</p>
+        <div class="price">$49<small>pago único</small></div>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg>Diagnóstico y análisis forense de logs en vivo</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Arreglo de pantalla blanca (WSoD) y error 500</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Resolución de conflictos en plugins, temas y WooCommerce</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Limpieza de errores del sitio y respaldo preventivo</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>30 días de garantía total sobre la reparación</li>
+        </ul>
+        <a class="btn btn-o" href="#contacto" id="btnExpress" data-plan="Reparación Express" data-pid="reparacion_express">Elegir Reparación Express</a>
+      </article>
+
+      <article class="plan feat" id="cardBlindaje">
+        <span class="tag">El más elegido</span>
+        <h3>Rescate + Blindaje</h3>
+        <p class="d">Limpieza forense completa de malware, reparación y blindaje integral con 1 año PRO.</p>
+        <div class="price">$189<small>pago único</small></div>
+        <span class="price-subtext" style="color:#0b1030;font-weight:800">Incluye 1 Año Completo de Licencia PRO</span>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg>Limpieza forense de archivos, DB e informe de intrusiones</li>
+          <li><svg class="ic"><use href="#i-check"/></svg><strong>1 Año Completo de Licencia PRO</strong> y vigilancia 24/7</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Firewall (WAF), 2FA, wp-config y permisos endurecidos</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Backups externos y soporte técnico prioritario</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Revisión de Google y 30 días de garantía</li>
+        </ul>
+        <a class="btn" href="#contacto" id="btnBlindaje" data-plan="Rescate + Blindaje" data-pid="blindaje">Elegir Rescate + Blindaje</a>
       </article>
     </div>
+
+    <!-- Banner horizontal dedicado para Agencias / Freelancers -->
+    <article class="agency-banner" id="planAgencyCard">
+      <div class="agency-banner-head">
+        <span class="tag-sub">Multidominio · Agencias y Freelancers</span>
+        <h3 id="agencyTitle">Plan Agencia / Freelancer</h3>
+        <p class="d">1 sola clave maestra para centralizar y proteger los sitios de tus clientes.</p>
+        <div style="margin-top:4px;background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:8px;padding:8px">
+          <span style="display:block;font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:6px">Selecciona sitios a proteger:</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" id="agencyPillsHome">
+            <button type="button" class="btn btn-y sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem;font-weight:700" data-sites="5">5 Webs</button>
+            <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem" data-sites="10">10 Webs</button>
+            <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem" data-sites="25">25 Webs</button>
+          </div>
+        </div>
+      </div>
+      <ul>
+        <li><svg class="ic"><use href="#i-check"/></svg><strong id="agencySitesText" style="color:#fff">Hasta 5 sitios simultáneos ($5.99/web)</strong></li>
+        <li><svg class="ic"><use href="#i-check"/></svg>1 Sola Clave Maestra Multisitio</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Vigilancia 24H y Erradicación en cada web</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Liberación de dominios desde tu panel</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Soporte prioritario para agencias</li>
+      </ul>
+      <div class="agency-banner-cta">
+        <div class="price" id="agencyPriceTag">$29.99<small>al mes</small></div>
+        <span class="price-subtext" id="agencySubtext" style="display:none"></span>
+        <a class="btn btn-y" href="#contacto" id="btnAgencyHome" data-plan="Plan Agencia / Freelancer" data-pid="agency" data-sites="5" style="width:100%;text-align:center">Elegir Plan Agencia</a>
+      </div>
+    </article>
 
     <!-- Plan Gratuito del Plugin: siempre visible por defecto debajo de los tabs -->
     <article class="agency-banner" id="cardFree" style="border-top-color:var(--green)">
