@@ -402,21 +402,44 @@ a[data-go],a[data-act]{cursor:pointer}
 .stat span{color:var(--muted);font-size:.92rem}
 
 /* ---------- Precios ---------- */
+/* Tabs de intención (Urgencia vs Protección) */
+.plan-intent-tabs { display: flex; justify-content: center; margin: 0 auto 22px; }
+.plan-intent-box { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; background: #0b1235; border: 1px solid var(--line2); border-radius: 10px; padding: 5px; }
+.plan-intent-btn { background: transparent; border: 1px solid transparent; color: var(--muted); font-family: var(--fb); font-size: 0.94rem; font-weight: 700; min-height: 44px; padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: all .2s ease; display: inline-flex; align-items: center; gap: 8px; }
+.plan-intent-btn:hover { color: #fff; }
+.plan-intent-btn[aria-selected="true"] { background: rgba(255,207,51,.14); color: var(--yellow); border-color: rgba(255,207,51,.45); }
+.plan-panel[hidden] { display: none !important; }
+
 /* Switcher Facturación Mensual / Anual */
-.billing-switcher-container { display: flex; justify-content: center; align-items: center; margin: 0 auto 34px; position: relative; z-index: 5; }
-.billing-switcher-box { display: inline-flex; align-items: center; background: rgba(11, 16, 48, 0.95); border: 1.5px solid var(--line2); border-radius: 999px; padding: 6px; box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 0 24px rgba(255, 207, 51, 0.08); gap: 6px; }
-.billing-toggle-btn { background: transparent; border: 1px solid transparent; color: var(--muted); font-family: var(--fb); font-size: 0.92rem; font-weight: 700; padding: 10px 24px; border-radius: 999px; cursor: pointer; transition: all .25s cubic-bezier(.16, 1, .3, 1); display: inline-flex; align-items: center; gap: 8px; }
+.billing-switcher-container { display: flex; justify-content: center; align-items: center; margin: 0 auto 26px; position: relative; z-index: 5; }
+.billing-switcher-box { display: inline-flex; align-items: center; background: #0b1235; border: 1px solid var(--line2); border-radius: 10px; padding: 5px; gap: 6px; }
+.billing-toggle-btn { background: transparent; border: 1px solid transparent; color: var(--muted); font-family: var(--fb); font-size: 0.9rem; font-weight: 700; min-height: 44px; padding: 9px 20px; border-radius: 7px; cursor: pointer; transition: all .2s ease; display: inline-flex; align-items: center; gap: 8px; }
 .billing-toggle-btn:hover { color: #fff; }
-.billing-toggle-btn.active { background: linear-gradient(135deg, var(--yellow) 0%, #e5b320 100%); color: var(--yellow-ink); box-shadow: 0 4px 18px rgba(255, 207, 51, 0.35); border-color: rgba(255, 207, 51, 0.6); }
-.billing-save-badge { display: inline-block; background: #00f0ff; color: #061026; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; letter-spacing: .3px; box-shadow: 0 2px 8px rgba(0, 240, 255, 0.4); animation: pulseBadge 2.4s infinite ease-in-out; }
-@keyframes pulseBadge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-.plan .price-subtext { display: block; font-size: 0.76rem; color: #00f0ff; font-weight: 700; margin-top: 4px; }
+.billing-toggle-btn.active { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); }
+.billing-save-badge { display: inline-block; background: rgba(11,18,53,.14); color: #1a1400; font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 5px; letter-spacing: .2px; }
+.billing-toggle-btn:not(.active) .billing-save-badge { background: rgba(255,207,51,.14); color: var(--yellow); }
+.plan .price-subtext { display: block; font-size: 0.76rem; color: var(--yellow); font-weight: 700; margin-top: 4px; }
 .plan.feat .price-subtext { color: #0b1030; }
-.plans.annual-mode { grid-template-columns: repeat(3, 1fr) !important; }
-@media (max-width: 900px) { .plans.annual-mode { grid-template-columns: 1fr !important; } }
-#planes .wrap{max-width:1240px;width:96%}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--line);gap:1px;align-items:stretch}
-.plan{padding:26px 16px 22px;display:flex;flex-direction:column;gap:12px;background:var(--panel);height:100%}
+#planes .wrap{max-width:1180px;width:94%}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--line);gap:1px;align-items:stretch}
+.plan{padding:28px 22px 24px;display:flex;flex-direction:column;gap:12px;background:#0b1235;height:100%}
+.agency-banner{margin-top:20px;border:1px solid var(--line2);border-top:3px solid var(--yellow);border-radius:12px;background:#0b1235;padding:24px 26px;display:grid;grid-template-columns:1.25fr 1.2fr auto;gap:24px;align-items:center}
+.agency-banner-head{display:flex;flex-direction:column;gap:8px}
+.agency-banner-head .tag-sub{align-self:flex-start;background:rgba(255,207,51,.12);border:1px solid rgba(255,207,51,.35);color:var(--yellow);font-size:.76rem;font-weight:700;padding:.28em .7em;border-radius:6px}
+.agency-banner-head h3{font-size:1.15rem;margin:0}
+.agency-banner-head .d{color:var(--muted);font-size:.9rem;margin:0}
+.agency-banner ul{list-style:none;display:grid;gap:7px;font-size:.86rem;margin:0;padding:0}
+.agency-banner li{display:flex;gap:7px;align-items:flex-start;line-height:1.35}
+.agency-banner li .ic{color:var(--green);margin-top:.2em;width:14px;height:14px;flex-shrink:0}
+.agency-banner-cta{display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:210px}
+.agency-banner-cta .price{font-family:var(--fd);font-size:1.95rem;font-weight:700;line-height:1;text-align:right}
+.agency-banner-cta .price small{font-family:var(--fb);font-size:.82rem;font-weight:500;color:var(--muted);margin-left:4px}
+.agency-banner-cta .price-subtext{font-size:.76rem;color:var(--yellow);font-weight:700;text-align:right}
+@media (max-width: 960px){
+  .agency-banner{grid-template-columns:1fr;gap:16px}
+  .agency-banner-cta{align-items:stretch;min-width:0}
+  .agency-banner-cta .price,.agency-banner-cta .price-subtext{text-align:left}
+}
 .plan h3{font-size:1.02rem;line-height:1.25}
 .plan .d{color:var(--muted);font-size:.88rem;min-height:2.9em;line-height:1.35}
 .plan .price{font-family:var(--fd);font-size:1.95rem;font-weight:700;line-height:1}
@@ -1873,71 +1896,152 @@ a[data-go],a[data-act]{cursor:pointer}
       <h2 id="t-plan">Precios claros, sin letra chica</h2>
       <p class="lead">Elige un punto de partida. El diagnóstico es gratis y la cotización final se confirma antes de tocar nada.</p>
     </div>
-    <!-- Switcher Facturación Mensual / Anual -->
-    <div class="billing-switcher-container">
-      <div class="billing-switcher-box">
-        <button type="button" class="billing-toggle-btn active" id="btnBillMonthly">
-          <span>📅 Facturación Mensual</span>
+    <!-- Selector de intención: Rescate vs Protección -->
+    <div class="plan-intent-tabs">
+      <div class="plan-intent-box" role="tablist" aria-label="Tipo de solución">
+        <button type="button" class="plan-intent-btn" role="tab" id="tabPlanRescue" data-plan-tab="rescue" aria-selected="true" aria-controls="plansPanelRescue">
+          <svg class="ic"><use href="#i-wrench"/></svg><span>Mi web está hackeada o con error</span>
         </button>
-        <button type="button" class="billing-toggle-btn" id="btnBillAnnual">
-          <span>⭐ Facturación Anual</span>
-          <span class="billing-save-badge">Ahorra hasta 25% · 2 Meses Gratis</span>
+        <button type="button" class="plan-intent-btn" role="tab" id="tabPlanProtect" data-plan-tab="protect" aria-selected="false" aria-controls="plansPanelProtect">
+          <svg class="ic"><use href="#i-shield"/></svg><span>Proteger mi web o varias webs</span>
         </button>
       </div>
     </div>
 
-    <div class="plans" id="plansGrid">
-      <article class="plan" id="cardSecurityPro">
-        <span class="tag-sub" id="proTag">Software SaaS</span>
-        <h3 id="proTitle">Plan NexaGuard Security Pro</h3>
-        <p class="d" id="proDesc">Licencia oficial para tu WordPress con Vigilancia 24H activa.</p>
-        <div class="price" id="proPrice">$9.99<small>al mes</small></div>
-        <span class="price-subtext" id="proSubtext" style="display:none"></span>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg>Licencia Oficial NexaGuard PRO</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas activo</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Erradicación de malware con 1 clic</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Radar en la nube contra amenazas</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Actualizaciones continuas de firmas</li>
-        </ul>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto">
-          <a class="btn btn-o" href="#contacto" id="btnPro" data-plan="Plan NexaGuard Security Pro" data-pid="security_pro">Elegir Security Pro</a>
-          <a class="btn btn-o" href="/downloads/nexaguard-malware-scanner.zip" download style="font-size:0.82rem;padding:6px 10px;text-align:center;border-color:rgba(61,232,164,.35);color:var(--green)">Descargar Versión Gratis ($0)</a>
+    <!-- Panel 1: Servicios de Rescate / Reparación (Pago único) -->
+    <div class="plan-panel" id="plansPanelRescue" role="tabpanel" aria-labelledby="tabPlanRescue">
+      <div class="plans">
+        <article class="plan" id="cardExpress">
+          <span class="tag-sub">Servicio Urgente · Errores Web</span>
+          <h3>Reparación Express</h3>
+          <p class="d">Para webs con pantalla blanca, error 500, plugins rotos o fallos en WooCommerce.</p>
+          <div class="price">$49<small>pago único</small></div>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Diagnóstico y análisis forense de logs en vivo</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Arreglo de pantalla blanca (WSoD) y error 500</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Resolución de conflictos en plugins y temas</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Respaldo preventivo completo de seguridad</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>30 días de garantía total sobre la reparación</li>
+            <li><svg class="ic"><use href="#i-check"/></svg><strong>Opción de añadir mantenimiento preventivo continuo ($39/mes)</strong></li>
+          </ul>
+          <a class="btn btn-o" href="#contacto" id="btnExpress" data-plan="Reparación Express" data-pid="reparacion_express">Elegir Reparación Express</a>
+        </article>
+
+        <article class="plan feat" id="cardBlindaje">
+          <span class="tag">El más elegido</span>
+          <h3>Rescate + Blindaje</h3>
+          <p class="d">Limpiamos y protegemos para que no se repita.</p>
+          <div class="price">$189<small>pago único</small></div>
+          <span class="price-subtext" style="color:#0b1030;font-weight:800">Incluye 1 Año Completo de Licencia PRO</span>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Todo lo del plan Rescate</li>
+            <li><svg class="ic"><use href="#i-check"/></svg><strong>1 Año Completo de Licencia PRO</strong></li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Firewall (WAF) y 2FA configurados</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>wp-config y permisos endurecidos</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Revisión de Google y 30 días de garantía</li>
+          </ul>
+          <a class="btn" href="#contacto" id="btnBlindaje" data-plan="Rescate + Blindaje" data-pid="blindaje">Elegir Rescate + Blindaje</a>
+        </article>
+
+        <article class="plan" id="cardRescate">
+          <span class="tag-sub">Servicio Urgente · Desinfección</span>
+          <h3>Rescate de Malware</h3>
+          <p class="d">Para sitios hackeados, con redirecciones o virus que necesitan limpieza forense.</p>
+          <div class="price">$89<small>pago único</small></div>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Limpieza forense de archivos y DB</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Plugin NexaGuard Security incluido</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Reparación de errores del sitio</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Informe forense de intrusiones</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>3 análisis del escáner por mes</li>
+          </ul>
+          <a class="btn btn-o" href="#contacto" id="btnRescate" data-plan="Rescate" data-pid="rescate">Elegir Rescate</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- Panel 2: Plugin & Protección Continua (Mensual / Anual) -->
+    <div class="plan-panel" id="plansPanelProtect" role="tabpanel" aria-labelledby="tabPlanProtect" hidden>
+      <!-- Switcher Facturación Mensual / Anual -->
+      <div class="billing-switcher-container" id="billingSwitcherWrap">
+        <div class="billing-switcher-box">
+          <button type="button" class="billing-toggle-btn active" id="btnBillMonthly">
+            <span>Facturación Mensual</span>
+          </button>
+          <button type="button" class="billing-toggle-btn" id="btnBillAnnual">
+            <span>Facturación Anual</span>
+            <span class="billing-save-badge">Ahorra hasta 25% · 2 Meses Gratis</span>
+          </button>
         </div>
-      </article>
+      </div>
 
-      <article class="plan feat" id="cardBlindaje">
-        <span class="tag">El más elegido</span>
-        <h3>Rescate + Blindaje</h3>
-        <p class="d">Limpiamos tu sitio hackeado o con errores críticos y lo blindamos para que no se repita.</p>
-        <div class="price">$189<small>pago único</small></div>
-        <span class="price-subtext" style="color:#0b1030;font-weight:800">⭐ Incluye 1 Año Completo de Licencia PRO</span>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg>Limpieza forense completa (archivos y DB)</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Reparación de errores PHP, WooCommerce y 500</li>
-          <li><svg class="ic"><use href="#i-check"/></svg><strong>1 Año Completo de Licencia PRO</strong></li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Firewall (WAF), 2FA y permisos endurecidos</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Revisión de Google y 30 días de garantía</li>
-        </ul>
-        <a class="btn" href="#contacto" id="btnBlindaje" data-plan="Rescate + Blindaje" data-pid="blindaje">Elegir Rescate + Blindaje</a>
-      </article>
+      <div class="plans" id="plansGrid">
+        <article class="plan" id="cardFree">
+          <span class="tag-sub" style="color:var(--green);background:rgba(61,232,164,.08);border-color:rgba(61,232,164,.28)">Edición Comunitaria</span>
+          <h3>Plan Gratuito</h3>
+          <p class="d">Diagnóstico forense y escáner de seguridad esencial para tu WordPress.</p>
+          <div class="price">$0<small>gratis para siempre</small></div>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Plugin Oficial NexaGuard Security (.zip)</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Escáner de Malware &amp; Backdoors local</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Auditoría forense remota en 15 segundos</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Firewall WAF básico anti-inyecciones</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Sin tarjeta de crédito requerida</li>
+          </ul>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto">
+            <a class="btn btn-y" href="/downloads/nexaguard-malware-scanner.zip" download style="text-decoration:none;text-align:center"><svg class="ic"><use href="#i-shield"/></svg>Descargar Plugin (.zip)</a>
+            <a class="btn btn-o" href="#contacto" data-plan="Plan Gratuito" data-pid="free" style="font-size:0.84rem;padding:8px 10px;text-align:center">Crear Cuenta Gratis ($0)</a>
+          </div>
+        </article>
 
-      <article class="plan" id="planAgencyCard" style="border-top:3px solid #00f0ff">
-        <span class="tag-sub" style="color:#00f0ff;background:rgba(0,240,255,.08);border-color:rgba(0,240,255,.35)">⭐ Multidominio Agencias</span>
-        <h3 id="agencyTitle">Plan Agencia / Freelancer</h3>
-        <p class="d">1 sola clave maestra para centralizar y proteger los sitios de tus clientes.</p>
-        <div class="price" id="agencyPriceTag">$29.99<small>al mes</small></div>
-        <span class="price-subtext" id="agencySubtext" style="display:none"></span>
+        <article class="plan feat" id="cardSecurityPro">
+          <span class="tag" id="proTag">Recomendado · 1 Sitio</span>
+          <h3 id="proTitle">Plan NexaGuard Security Pro</h3>
+          <p class="d" id="proDesc">Licencia oficial para tu WordPress con Vigilancia 24H activa.</p>
+          <div class="price" id="proPrice">$9.99<small>al mes</small></div>
+          <span class="price-subtext" id="proSubtext" style="display:none;color:#0b1030;font-weight:800"></span>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Licencia Oficial NexaGuard PRO</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas activo</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Erradicación de malware con 1 clic</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Radar en la nube contra amenazas</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Actualizaciones continuas de firmas</li>
+          </ul>
+          <a class="btn" href="#contacto" id="btnPro" data-plan="Plan NexaGuard Security Pro" data-pid="security_pro">Elegir Security Pro</a>
+        </article>
 
-        <div style="margin:8px 0 4px;background:rgba(0,240,255,.05);border:1px solid rgba(0,240,255,.2);border-radius:8px;padding:8px">
-          <span style="display:block;font-size:.72rem;color:#00f0ff;font-weight:700;text-transform:uppercase;margin-bottom:6px">Selecciona sitios a proteger:</span>
-          <div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap" id="agencyPillsHome">
-            <button type="button" class="btn btn-y sm btn-agency-opt" style="padding:3px 8px;font-size:.78rem;font-weight:700" data-sites="5">5 Webs</button>
-            <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:3px 8px;font-size:.78rem" data-sites="10">10 Webs</button>
-            <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:3px 8px;font-size:.78rem" data-sites="25">25 Webs</button>
+        <article class="plan" id="cardGuardian">
+          <span class="tag-sub" id="guardianTag">Mantenimiento & Vigilancia 24/7</span>
+          <h3 id="guardianTitle">Guardián · Mantenimiento</h3>
+          <p class="d" id="guardianDesc">Mantenimiento preventivo continuo, copias de seguridad externas y soporte técnico.</p>
+          <div class="price" id="guardianPrice">$39<small>al mes</small></div>
+          <span class="price-subtext" id="guardianSubtext" style="display:none"></span>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>Licencia NexaGuard PRO activa</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Sistema de Vigilancia 24 Horas continuo</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Monitoreo diario con alertas automáticas</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Backups diarios fuera del servidor</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Limpiezas y soporte prioritario incluidos</li>
+          </ul>
+          <a class="btn btn-o" href="#contacto" id="btnGuardian" data-plan="Guardián" data-pid="guardian">Elegir Guardián</a>
+        </article>
+      </div>
+
+      <!-- Banner horizontal dedicado para Agencias / Freelancers -->
+      <article class="agency-banner" id="planAgencyCard">
+        <div class="agency-banner-head">
+          <span class="tag-sub">Multidominio · Agencias y Freelancers</span>
+          <h3 id="agencyTitle">Plan Agencia / Freelancer</h3>
+          <p class="d">1 sola clave maestra para centralizar y proteger los sitios de tus clientes.</p>
+          <div style="margin-top:4px;background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:8px;padding:8px">
+            <span style="display:block;font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:6px">Selecciona sitios a proteger:</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap" id="agencyPillsHome">
+              <button type="button" class="btn btn-y sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem;font-weight:700" data-sites="5">5 Webs</button>
+              <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem" data-sites="10">10 Webs</button>
+              <button type="button" class="btn btn-o sm btn-agency-opt" style="padding:4px 10px;font-size:.78rem" data-sites="25">25 Webs</button>
+            </div>
           </div>
         </div>
-
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg><strong id="agencySitesText" style="color:#fff">Hasta 5 sitios simultáneos ($5.99/web)</strong></li>
           <li><svg class="ic"><use href="#i-check"/></svg>1 Sola Clave Maestra Multisitio</li>
@@ -1945,7 +2049,11 @@ a[data-go],a[data-act]{cursor:pointer}
           <li><svg class="ic"><use href="#i-check"/></svg>Liberación de dominios desde tu panel</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Soporte prioritario para agencias</li>
         </ul>
-        <a class="btn btn-o" href="#contacto" id="btnAgencyHome" data-plan="Plan Agencia / Freelancer" data-pid="agency" data-sites="5">Elegir Plan Agencia</a>
+        <div class="agency-banner-cta">
+          <div class="price" id="agencyPriceTag">$29.99<small>al mes</small></div>
+          <span class="price-subtext" id="agencySubtext" style="display:none"></span>
+          <a class="btn btn-y" href="#contacto" id="btnAgencyHome" data-plan="Plan Agencia / Freelancer" data-pid="agency" data-sites="5" style="width:100%;text-align:center">Elegir Plan Agencia</a>
+        </div>
       </article>
     </div>
     <ol class="after-plan" aria-label="Qué pasa después de elegir tu plan">
@@ -3619,13 +3727,20 @@ function updateAgencyDisplay(sites) {
   }
 }
 
+function setPlanTab(tab) {
+  var isProtect = tab === 'protect';
+  var tRescue = $('#tabPlanRescue'), tProtect = $('#tabPlanProtect');
+  var pRescue = $('#plansPanelRescue'), pProtect = $('#plansPanelProtect');
+  if (tRescue) tRescue.setAttribute('aria-selected', isProtect ? 'false' : 'true');
+  if (tProtect) tProtect.setAttribute('aria-selected', isProtect ? 'true' : 'false');
+  if (pRescue) pRescue.hidden = isProtect;
+  if (pProtect) pProtect.hidden = !isProtect;
+}
+
 function setBillingCycle(annual) {
   isAnnualBilling = !!annual;
   var btnM = $('#btnBillMonthly');
   var btnA = $('#btnBillAnnual');
-  var grid = $('#plansGrid');
-  var cardRescate = $('#cardRescate');
-  var cardExpress = $('#cardExpress');
   var proPrice = $('#proPrice');
   var proSubtext = $('#proSubtext');
   var btnPro = $('#btnPro');
@@ -3637,18 +3752,6 @@ function setBillingCycle(annual) {
   if (btnM && btnA) {
     btnM.classList.toggle('active', !isAnnualBilling);
     btnA.classList.toggle('active', isAnnualBilling);
-  }
-
-  if (grid) {
-    grid.classList.toggle('annual-mode', isAnnualBilling);
-  }
-
-  // Rescate: oculto en anual (es servicio urgente puntual de 24-48h)
-  if (cardExpress) {
-    cardExpress.style.display = isAnnualBilling ? 'none' : 'flex';
-  }
-  if (cardRescate) {
-    cardRescate.style.display = isAnnualBilling ? 'none' : 'flex';
   }
 
   // Security PRO
@@ -3693,6 +3796,9 @@ function setBillingCycle(annual) {
 }
 
 document.addEventListener('click', function (e) {
+  var planTabBtn = e.target.closest('[data-plan-tab]');
+  if (planTabBtn) { e.preventDefault(); setPlanTab(planTabBtn.dataset.planTab); return; }
+
   var bMonthly = e.target.closest('#btnBillMonthly');
   if (bMonthly) { e.preventDefault(); setBillingCycle(false); return; }
   var bAnnual = e.target.closest('#btnBillAnnual');
